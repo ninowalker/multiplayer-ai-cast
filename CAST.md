@@ -31,7 +31,7 @@ We use the term agent without requiring anything to be "agentic". An agent here 
 
 ## Failure modes
 
-A failure-mode actor is flawed or deficient in some way. Failure modes are not roles: no actual agent is given the job of being defective. A failure-mode name describes behavior a test provokes or a design must survive.
+A failure-mode actor is flawed or deficient in some way. Many failure modes are not actual roles: they account for common, unintentional failures of well-intentioned actors. Others, like Mallory and Vlad, are adversaries by intent. A failure-mode name describes behavior a test provokes or a design must survive.
 
 | Name | Kind | Area | Failure | Reference |
 |---|---|---|---|---|
