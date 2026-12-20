@@ -1,0 +1,8 @@
+# The multiplayer AI cast
+
+> A fixed set of names for people, AI agents and failure modes, used when writing scenarios about systems where people and agents work together. Each name has one role. Licensed CC BY 4.0.
+
+## Docs
+
+- [CAST.md](https://raw.githubusercontent.com/generallyuseful-ai/multiplayer-ai-cast/main/CAST.md): the cast tables, the rules and a worked scenario
+- [Agent skill](https://raw.githubusercontent.com/generallyuseful-ai/multiplayer-ai-cast/main/skills/cast/SKILL.md): instructions for an agent writing scenarios with the cast
