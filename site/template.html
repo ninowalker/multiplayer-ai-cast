@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alice and Bob in the age of multiplayer AI</title>
+<meta name="description" content="A shared cast of named actors for scenarios where people and AI agents work together: people, agents by role, and failure modes.">
+<meta property="og:title" content="Alice and Bob in the age of multiplayer AI">
+<meta property="og:description" content="A shared cast of named actors for scenarios where people and AI agents work together.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://generallyuseful-ai.github.io/multiplayer-ai-cast/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23131209'/%3E%3Ccircle cx='11' cy='16' r='5' fill='%23F2C14E'/%3E%3Ccircle cx='21' cy='16' r='5' fill='%23F4F3EC'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<style>
+:root{
+  --bg:#131209;--card:#1F1F1F;--card2:#272727;--line:#313131;
+  --text:#F4F3EC;--muted:#A5A498;--accent:#F2C14E;--bad:#EF6F5B;
+  --ease:cubic-bezier(0.32,0.72,0,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Geist",system-ui,sans-serif;font-size:16px;line-height:24px;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{text-wrap:balance;font-weight:600}
+p{text-wrap:pretty}
+a{color:inherit}
+strong{font-weight:600}
+.skip{position:absolute;left:16px;top:-64px;background:var(--accent);color:var(--bg);padding:8px 12px;border-radius:8px;font-weight:600;z-index:20;transition:top 700ms var(--ease)}
+.skip:focus{top:16px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+nav{position:fixed;top:24px;left:0;right:0;z-index:10;display:flex;justify-content:center;pointer-events:none}
+.pill{pointer-events:auto;display:flex;align-items:center;gap:24px;padding:8px 8px 8px 24px;border-radius:9999px;background:rgba(31,31,31,.72);border:1px solid var(--line);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.pill a{font-size:14px;line-height:20px;font-weight:500;color:var(--muted);text-decoration:none;transition:color 700ms var(--ease)}
+.pill a:hover,.pill a.here{color:var(--text)}
+.pill .brand{color:var(--text);font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:9999px;background:var(--accent);color:var(--bg);font-size:16px;line-height:24px;font-weight:600;text-decoration:none;transition:transform 700ms var(--ease),background-color 700ms var(--ease)}
+.btn:hover{transform:translateY(-2px);background:#F7D57E}
+.btn:active{transform:scale(.98)}
+.pill .btn{font-size:14px;line-height:20px;color:var(--bg)}
+.pill .btn:hover{color:var(--bg)}
+.link{font-weight:500;text-underline-offset:4px;text-decoration-color:var(--muted);transition:text-decoration-color 700ms var(--ease)}
+.link:hover{text-decoration-color:var(--accent)}
+
+section{padding:96px 24px}
+.wrap{max-width:1120px;margin:0 auto}
+.prose{max-width:680px}
+.prose p+p{margin-top:16px}
+.lead{font-size:20px;line-height:28px;color:var(--muted)}
+.kicker{font-size:14px;line-height:20px;font-weight:500;color:var(--accent);margin-bottom:12px}
+h2{font-size:36px;line-height:40px;margin-bottom:24px}
+h3{font-size:20px;line-height:28px}
+.body{font-size:18px;line-height:28px;color:var(--muted)}
+
+.hero{padding-top:96px;min-height:100vh;display:flex;align-items:center}
+.hero .wrap{width:100%;padding-top:64px}
+h1{font-size:72px;line-height:1;max-width:680px;background:linear-gradient(90deg,#FFFFFF,#9B9B9B);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:8px}
+.hero .lead{max-width:680px;margin-top:24px}
+.cta{display:flex;align-items:center;gap:24px;margin-top:32px;flex-wrap:wrap}
+.proof{margin-top:24px;font-family:"Geist Mono",monospace;font-size:14px;line-height:20px;color:var(--muted)}
+.wall{display:flex;flex-wrap:wrap;gap:8px;margin-top:64px;max-width:680px}
+.tile{width:48px;height:48px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:24px;color:var(--accent);animation:pop 800ms var(--ease) both;animation-delay:calc(var(--i)*40ms + 200ms);transition:transform 700ms var(--ease)}
+.tile.bad{color:var(--bad)}
+.tile:hover{transform:translateY(-4px) rotate(-8deg)}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.8);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+
+.dims{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:48px}
+.dim{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}
+.dim i{font-size:24px;color:var(--accent)}
+.dim h3{margin:12px 0 8px}
+.dim p{font-size:14px;line-height:20px;color:var(--muted)}
+
+.tagline{padding:96px 24px}
+.tagline p{font-size:60px;line-height:1;font-weight:600;max-width:680px;text-wrap:balance}
+.js .tagline .w{opacity:.3;transition:opacity 700ms var(--ease)}
+.js .tagline .w.on{opacity:1}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:32px}
+.card{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px;transition:border-color 700ms var(--ease),transform 700ms var(--ease),opacity 800ms var(--ease),filter 800ms var(--ease)}
+.card:hover{border-color:var(--muted)}
+.glyph{flex:none;width:48px;height:48px;border-radius:8px;background:var(--card2);display:grid;place-items:center;font-size:24px;color:var(--accent);transition:transform 700ms var(--ease)}
+.card:hover .glyph{transform:rotate(-8deg) scale(1.08)}
+.card:hover .ph-clock{animation:spin 2400ms linear infinite}
+.bad .glyph{color:var(--bad)}
+.ph-record{animation:watch 2400ms var(--ease) infinite alternate}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes watch{from{opacity:.45}to{opacity:1}}
+.card-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card-name{font-size:18px;line-height:28px;font-weight:600}
+.tag{font-size:12px;line-height:16px;color:var(--muted);border:1px solid var(--line);border-radius:9999px;padding:2px 8px}
+.card-desc{font-size:14px;line-height:20px;color:var(--text);margin-top:4px}
+.ref{font-size:12px;line-height:16px;color:var(--muted);margin-top:8px}
+.area{margin-top:48px}
+.area h3{color:var(--bad)}
+.area .grid{margin-top:16px}
+
+.scrolly{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;margin-top:48px;align-items:start}
+.stage{position:sticky;top:96px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;transition:border-color 700ms var(--ease)}
+.stage-label{font-size:14px;line-height:20px;font-weight:500;color:var(--muted);margin-bottom:16px}
+.roster{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:9999px;border:1px solid var(--line);font-size:14px;line-height:20px;font-weight:500;color:var(--muted);opacity:.6;transition:all 700ms var(--ease)}
+.chip.mentioned{opacity:1;color:var(--text);border-color:var(--muted)}
+.chip.principal{opacity:1;color:var(--accent);border-color:var(--accent)}
+.chip.acting{opacity:1;background:var(--accent);border-color:var(--accent);color:var(--bg);transform:scale(1.06)}
+.now{display:flex;align-items:center;gap:16px;margin-top:32px;min-height:80px}
+.now-glyph{flex:none;width:80px;height:80px;border-radius:16px;background:var(--card2);display:grid;place-items:center;font-size:40px;color:var(--accent)}
+.chip.bad.acting{background:var(--bad);border-color:var(--bad)}
+.now-glyph.is-bad{color:var(--bad)}
+.now-glyph.swap{animation:pop 700ms var(--ease) both}
+.now-name{font-size:24px;line-height:32px;font-weight:600}
+.now-name .for{color:var(--accent)}
+.now-kind{font-size:14px;line-height:20px;color:var(--muted)}
+.stage-foot{display:flex;justify-content:space-between;align-items:center;margin-top:24px;font-family:"Geist Mono",monospace;font-size:12px;line-height:16px;color:var(--muted)}
+.alarm{color:var(--bad);opacity:0;transform:translateY(8px);transition:all 700ms var(--ease);display:inline-flex;gap:4px;align-items:center}
+.scrolly.wrong .stage{border-color:var(--bad)}
+.scrolly.wrong .alarm{opacity:1;transform:none}
+.step{display:flex;gap:16px;padding:64px 0;opacity:.3;transition:opacity 700ms var(--ease)}
+.step.active{opacity:1}
+.step-n{font-family:"Geist Mono",monospace;font-size:14px;line-height:32px;color:var(--accent)}
+.step-text{font-size:24px;line-height:32px}
+.who{font-weight:600;color:var(--accent)}
+.step.fail .step-n,.flag{color:var(--bad)}
+.flag{font-size:14px;line-height:20px;font-weight:500;margin-top:8px;display:flex;gap:8px;align-items:center}
+.after{margin-top:48px}
+
+.rules{display:grid;gap:16px;margin-top:32px;max-width:680px}
+.rule{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}
+.rule-n{font-family:"Geist Mono",monospace;font-size:14px;line-height:28px;color:var(--accent)}
+.rule p{font-size:16px;line-height:24px;color:var(--muted);margin-top:8px}
+
+.use pre{margin:32px 0 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;overflow-x:auto;max-width:680px}
+.use code{font-family:"Geist Mono",monospace;font-size:14px;line-height:20px}
+footer{padding:48px 24px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;gap:24px;flex-wrap:wrap;font-size:14px;line-height:20px;color:var(--muted)}
+
+.js .reveal{opacity:0;transform:translateY(64px);filter:blur(12px);transition:opacity 800ms var(--ease),transform 800ms var(--ease),filter 800ms var(--ease),border-color 700ms var(--ease);transition-delay:calc(var(--i,0)*80ms)}
+.js .reveal.in{opacity:1;transform:none;filter:none}
+
+@media (max-width:860px){
+  section,.tagline{padding:64px 16px}
+  .pill{gap:16px;padding-left:16px}
+  .pill .sec{display:none}
+  h1{font-size:48px}
+  h2{font-size:30px;line-height:36px}
+  .tagline p{font-size:36px;line-height:40px}
+  .scrolly{grid-template-columns:1fr;gap:16px}
+  .stage{top:80px;z-index:5;padding:16px}
+  .stage-label,.roster{display:none}
+  .now{margin-top:0;min-height:48px}
+  .now-glyph{width:48px;height:48px;border-radius:12px;font-size:24px}
+  .now-name{font-size:18px;line-height:28px}
+  .stage-foot{margin-top:8px}
+  .step{padding:48px 0}
+  .step-text{font-size:20px;line-height:28px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none;filter:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Sections">
+  <div class="pill">
+    <a class="brand" href="#top">The cast</a>
+    <a class="sec" href="#people">People</a>
+    <a class="sec" href="#agents">Agents</a>
+    <a class="sec" href="#scenario">Scenario</a>
+    <a class="sec" href="#failures">Failure modes</a>
+    <a class="sec" href="#rules">Rules</a>
+    <a class="btn" href="https://github.com/generallyuseful-ai/multiplayer-ai-cast"><i class="ph ph-github-logo" aria-hidden="true"></i>GitHub</a>
+  </div>
+</nav>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap">
+    <h1>Alice and Bob<br>in the age of<br>multiplayer AI</h1>
+    <p class="lead">A shared cast of named actors for scenarios where people and AI agents work together.</p>
+    <div class="cta">
+      <a class="btn" href="https://github.com/generallyuseful-ai/multiplayer-ai-cast/blob/main/CAST.md">Read the cast<i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+      <a class="link" href="#scenario">See a scenario</a>
+    </div>
+    <p class="proof"><!--@COUNT_PEOPLE--> people · <!--@COUNT_AGENTS--> agents · <!--@COUNT_FAILS--> failure modes · CC BY 4.0</p>
+    <div class="wall" aria-hidden="true"><!--@WALL--></div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="prose">
+      <p class="kicker reveal">Why a new cast</p>
+      <h2 class="reveal">Two parties and an adversary on a wire</h2>
+      <div class="body reveal">
+        <p>Since Rivest, Shamir and Adleman (1978), security writing has had Alice and Bob, later joined by Mallory: two parties and an adversary on a wire.</p>
+        <p>We build multiplayer software where people and AI agents work together in shared spaces, so our scenarios went beyond Alice and friends from day one. Without a normative cast and roles, we decided to build our own.</p>
+        <p>A multiplayer system with agents has more kinds of actors, and they can vary on several dimensions.</p>
+      </div>
+    </div>
+    <ul class="dims">
+      <li class="dim reveal" style="--i:0"><i class="ph ph-crown" aria-hidden="true"></i><h3>Standing</h3><p>What privilege does the actor have in the system or relative to a resource? Principal, delegate, owner, etc.</p></li>
+      <li class="dim reveal" style="--i:1"><i class="ph ph-handshake" aria-hidden="true"></i><h3>Delegation</h3><p>An agent acts alone or for another actor.</p></li>
+      <li class="dim reveal" style="--i:2"><i class="ph ph-lightning" aria-hidden="true"></i><h3>Trigger</h3><p>Some agents act when asked, some on a clock, and some on an event.</p></li>
+      <li class="dim reveal" style="--i:3"><i class="ph ph-wrench" aria-hidden="true"></i><h3>Function</h3><p>A worker that does assigned work, a verifier that checks it, a reviewer that judges it and a gatekeeper that admits parties are different jobs with different authority.</p></li>
+      <li class="dim reveal" style="--i:4"><i class="ph ph-warning" aria-hidden="true"></i><h3>Failure mode</h3><p>Ranging from incompetent to malicious, agents fail in ways people rarely do.</p></li>
+    </ul>
+    <div class="prose after">
+      <div class="body reveal">
+        <p>To model these, we attempted to leverage well-known priors, which turned out to be a challenge: we needed a lot of different actors to avoid conflating roles, ideally with one-word names. We favored non-human characters from contemporary Western culture, well-known literature or mythology.</p>
+        <p>Some of the names are humorous by design. Talking about system design with Pinky and Igor is good fun.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tagline" aria-label="Tagline">
+  <div class="wrap"><p id="tagline">The names matter less than agreeing on them.</p></div>
+</section>
+
+<section id="people">
+  <div class="wrap">
+    <p class="kicker reveal">People</p>
+    <h2 class="reveal">The classic cast, generalized</h2>
+    <p class="body prose reveal">We started with generalized versions of the classic cast and extended it with new characters to model the agentic realm.</p>
+    <ul class="grid"><!--@PEOPLE--></ul>
+  </div>
+</section>
+
+<section id="agents">
+  <div class="wrap">
+    <p class="kicker reveal">Agents</p>
+    <h2 class="reveal">One name for each job</h2>
+    <ul class="grid"><!--@AGENTS--></ul>
+  </div>
+</section>
+
+<section id="scenario">
+  <div class="wrap">
+    <p class="kicker reveal">A scenario</p>
+    <h2 class="reveal">The kind of question the cast was built for</h2>
+    <p class="body prose reveal"><!--@SCENARIO_QUESTION--></p>
+    <!--@SCENARIO_OK-->
+    <p class="body prose reveal after">Each step makes clear whose hand is at work, and in what capacity.</p>
+  </div>
+</section>
+
+<section id="failure-scenario">
+  <div class="wrap">
+    <p class="kicker reveal">The same Monday, with Marthe</p>
+    <h2 class="reveal">A failure would look like this</h2>
+    <p class="body prose reveal"><!--@SCENARIO_FAIL_LEAD--></p>
+    <!--@SCENARIO_FAIL-->
+    <p class="body prose reveal after"><!--@SCENARIO_CLOSE--></p>
+  </div>
+</section>
+
+<section id="failures">
+  <div class="wrap">
+    <p class="kicker reveal">Failure modes</p>
+    <h2 class="reveal">Names for what goes wrong</h2>
+    <p class="body prose reveal"><!--@FAIL_INTRO--></p>
+    <!--@FAILS-->
+  </div>
+</section>
+
+<section id="rules">
+  <div class="wrap">
+    <p class="kicker reveal">Rules</p>
+    <h2 class="reveal">Three rules for writing with the cast</h2>
+    <ol class="rules"><!--@RULES--></ol>
+  </div>
+</section>
+
+<section class="use" id="use">
+  <div class="wrap">
+    <p class="kicker reveal">Using it</p>
+    <h2 class="reveal">Take the cast as it stands, or fork it</h2>
+    <p class="body prose reveal">We would like to hear about the roles it is missing. Open an issue on the GitHub tracker. For a coding agent, install the skill from a clone of the repo:</p>
+    <pre class="reveal"><code>cp -RL skills/cast ~/.claude/skills/cast</code></pre>
+    <div class="cta reveal">
+      <a class="btn" href="https://github.com/generallyuseful-ai/multiplayer-ai-cast/blob/main/CAST.md">Read the cast<i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+      <a class="link" href="https://github.com/generallyuseful-ai/multiplayer-ai-cast/issues">Open an issue</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Licensed <a class="link" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+    <a class="link" href="https://github.com/generallyuseful-ai/multiplayer-ai-cast">GitHub</a>
+    <a class="link" href="llms.txt">llms.txt</a>
+    <a class="link" href="#top">Back to top</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  if (!('IntersectionObserver' in window)) return;
+  root.classList.add('js');
+
+  var reveal = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(function (el) { reveal.observe(el); });
+
+  var tag = document.getElementById('tagline');
+  tag.innerHTML = tag.textContent.trim().split(/\s+/).map(function (w) {
+    return '<span class="w">' + w + '</span>';
+  }).join(' ');
+  var words = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      e.target.classList.toggle('on', e.isIntersecting || e.boundingClientRect.top < 0);
+    });
+  }, { rootMargin: '0px 0px -40% 0px' });
+  tag.querySelectorAll('.w').forEach(function (w) { words.observe(w); });
+
+  document.querySelectorAll('.scrolly').forEach(function (s) {
+    var steps = [].slice.call(s.querySelectorAll('.step'));
+    var chips = [].slice.call(s.querySelectorAll('.chip'));
+    var glyph = s.querySelector('.now-glyph');
+    var name = s.querySelector('.now-name');
+    var kind = s.querySelector('.now-kind');
+    var count = s.querySelector('.count');
+    var failAt = steps.findIndex(function (x) { return x.dataset.fail; });
+    var current = -1;
+    function set(i) {
+      if (i === current || i < 0) return;
+      current = i;
+      var d = steps[i].dataset;
+      var mentions = d.mentions ? d.mentions.split('|') : [];
+      steps.forEach(function (x, j) { x.classList.toggle('active', j === i); });
+      chips.forEach(function (c) {
+        var n = c.dataset.name;
+        c.classList.toggle('acting', n === d.actor);
+        c.classList.toggle('principal', n === d.principal);
+        c.classList.toggle('mentioned', mentions.indexOf(n) > -1 && n !== d.principal);
+      });
+      glyph.firstElementChild.className = 'ph ph-' + d.icon;
+      glyph.classList.toggle('is-bad', !!d.bad);
+      glyph.classList.remove('swap'); void glyph.offsetWidth; glyph.classList.add('swap');
+      name.textContent = d.actor;
+      if (d.principal) {
+        var f = document.createElement('span');
+        f.className = 'for';
+        f.textContent = ', for ' + d.principal;
+        name.appendChild(f);
+      }
+      kind.textContent = d.kind;
+      count.textContent = (i + 1) + ' / ' + steps.length;
+      s.classList.toggle('wrong', failAt > -1 && i >= failAt);
+    }
+    var mid = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) set(steps.indexOf(e.target)); });
+    }, { rootMargin: '-50% 0px -50% 0px' });
+    steps.forEach(function (x) { mid.observe(x); });
+    set(0);
+  });
+
+  var links = [].slice.call(document.querySelectorAll('.pill .sec'));
+  var here = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      links.forEach(function (a) { a.classList.toggle('here', a.getAttribute('href') === '#' + e.target.id); });
+    });
+  }, { rootMargin: '-50% 0px -50% 0px' });
+  links.forEach(function (a) {
+    var t = document.querySelector(a.getAttribute('href'));
+    if (t) here.observe(t);
+  });
+})();
+</script>
+</body>
+</html>

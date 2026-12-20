@@ -20,6 +20,7 @@ This is a happy path. Substitute Dogbert (the defective judge) for Osiris and yo
 
 ## Contents
 
+- [The page](https://generallyuseful-ai.github.io/multiplayer-ai-cast/): the essay, with the scenarios played step by step. Built from `CAST.md` by `site/build.py`.
 - [CAST.md](CAST.md): the cast, the rules and how to write a scenario with it.
 - [skills/cast](skills/cast): an agent skill that makes a coding agent use the cast when it writes scenarios.
 - [llms.txt](llms.txt): pointers for LLM tools.
