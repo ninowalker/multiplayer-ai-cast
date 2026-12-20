@@ -77,8 +77,9 @@ def diagram(spec, cast, stepped=False):
         pos[name] = (x, y, kind, node_w(name))
     first = {}
     edges_svg = []
-    for i, (a, b, label, o) in enumerate(spec["edges"]):
-        n = i + 1
+    n = 0
+    for a, b, label, o in spec["edges"]:
+        n += 0 if o.get("same") else 1
         ax, ay, _, aw = pos[a]
         bx, by, _, bw = pos[b]
         first.setdefault(a, n)
@@ -168,14 +169,15 @@ def index(rows, cls=""):
 def scenario(steps, cast, spec, sid, bad):
     names = sorted(cast, key=len, reverse=True)
     pat = re.compile(r"(?<![\w])(" + "|".join(re.escape(n) for n in names) + r")(?![\w])")
-    assert len(steps) == len(spec["edges"]), f"{sid}: {len(steps)} steps in CAST.md, {len(spec['edges'])} edges in flows.py"
+    lead = [e for e in spec["edges"] if not e[3].get("same")]
+    assert len(steps) == len(lead), f"{sid}: {len(steps)} steps in CAST.md, {len(lead)} in flows.py"
     items = []
     for i, raw in enumerate(steps):
         fail = raw.startswith("**") and raw.endswith("**")
         text = raw.strip("*")
         m = pat.search(text)
         assert m, f"no cast name in step: {raw}"
-        assert m.group(1) == spec["edges"][i][0], f"{sid} step {i + 1}: CAST.md actor {m.group(1)}, flows.py edge from {spec['edges'][i][0]}"
+        assert m.group(1) == lead[i][0], f"{sid} step {i + 1}: CAST.md actor {m.group(1)}, flows.py edge from {lead[i][0]}"
         marked = pat.sub(lambda k: f'<span class="who{" bad" if k.group(1) in bad else ""}">{esc(k.group(1))}</span>', esc(text))
         flag = '<p class="flag">This is the step that goes wrong.</p>' if fail else ""
         items.append(
@@ -184,8 +186,9 @@ def scenario(steps, cast, spec, sid, bad):
         )
     return (
         f'<div class="scrolly" id="{sid}"><div class="stage">{diagram(spec, cast, stepped=True)}'
-        f'<p class="legend"><span class="k deleg">acting for someone</span><span class="k res">a resource</span>'
-        f'<span class="k person">a person</span>{"<span class=k-bad>a failure mode</span>" if sid == "failure" else ""}</p></div>'
+        f'<p class="legend"><span class="k person">a person</span><span class="k agent">an agent</span>'
+        f'<span class="k res">a resource</span><span class="k deleg">acting for someone</span>'
+        f'{"<span class=k-bad>a failure mode</span>" if sid == "failure" else ""}</p></div>'
         f'<ol class="steps">{"".join(items)}</ol></div>'
     )
 

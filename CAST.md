@@ -22,7 +22,7 @@ Names for the actors in scenarios about systems where people and AI agents work 
 | Lucien | maintainer | semi-autonomous; keeps a shared history in order when something triggers him | *The Sandman* |
 | Tock | scheduler | semi-autonomous; acts on a clock: nightly jobs, reminders | *The Phantom Tollbooth* |
 | Cerberus | verifier | checks work | Greek mythology |
-| Sphinx | gatekeeper | admits changes | Egyptian mythology |
+| Sphinx | gatekeeper | guards; admits or rejects operations | Egyptian mythology |
 | Thoth | reviewer | reads the work and writes a judgment, but defers to a judge | Egyptian mythology |
 | Horus | watchdog | watches a running system and acts to protect it | Egyptian mythology |
 | Osiris | judge | gives the final verdict where a system, not a person, is the final judge | Egyptian mythology |

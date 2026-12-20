@@ -48,13 +48,13 @@ SMALL = [
         edges=[("Bob", "Pinky", "asks", {}), ("Clock", "Tock", "fires", {}), ("Event", "Lucien", "triggers", {})],
     ),
     dict(
-        title="Gate and watch",
-        caption="Sphinx admits changes. Horus watches a running system and acts to protect it.",
+        title="Guard and watch",
+        caption="Sphinx guards: it admits or rejects operations. Horus watches a running system and acts to protect it.",
         w=600, h=220,
-        nodes=[("Change", 80, 60, "res"), ("Sphinx", 300, 60, "agent"), ("System", 520, 60, "res"), ("Horus", 520, 180, "agent")],
+        nodes=[("Operation", 80, 60, "res"), ("Sphinx", 300, 60, "agent"), ("System", 520, 60, "res"), ("Horus", 520, 180, "agent")],
         edges=[
-            ("Change", "Sphinx", "asks to enter", {}),
-            ("Sphinx", "System", "admits", {}),
+            ("Operation", "Sphinx", "arrives", {}),
+            ("Sphinx", "System", "admits or rejects", {}),
             ("Horus", "System", "watches, pauses", {"dx": -12, "anchor": "end"}),
         ],
     ),
@@ -93,14 +93,15 @@ FAILS = [
     ),
 ]
 
-# One edge per scenario step, in step order. The build checks the count and the acting name against CAST.md.
+# Edges in step order. An edge with "same": 1 belongs to the step of the edge before it.
+# The build checks the step count and each step's acting name against CAST.md.
 HAPPY = dict(
     w=640, h=510,
     nodes=[
         ("Bob", 90, 50, "person"), ("Alice", 370, 50, "person"),
         ("Pinky", 90, 250, "agent"), ("Proposal", 370, 250, "res"),
-        ("Cerberus", 560, 120, "agent"), ("Thoth", 560, 250, "agent"),
-        ("Thing", 90, 450, "agent"), ("Tock", 560, 420, "agent"),
+        ("Cerberus", 560, 110, "agent"), ("Thoth", 560, 250, "agent"),
+        ("Thing", 90, 450, "agent"), ("Tock", 370, 450, "agent"), ("FAQ", 560, 450, "res"),
     ],
     edges=[
         ("Bob", "Pinky", "asks", {"dx": 12, "anchor": "start"}),
@@ -108,9 +109,10 @@ HAPPY = dict(
         ("Thing", "Pinky", "reports", {"curve": -30, "dx": -30, "anchor": "end"}),
         ("Pinky", "Proposal", "proposes, for Bob", {"deleg": 1}),
         ("Cerberus", "Proposal", "checks: pass", {"dx": 14, "dy": 12, "anchor": "start"}),
-        ("Thoth", "Proposal", "flags", {}),
+        ("Thoth", "Proposal", "reads", {}),
+        ("Thoth", "FAQ", "checks: contradicts", {"same": 1, "dx": -12, "dy": -16, "anchor": "end"}),
         ("Alice", "Proposal", "rejects", {"dx": 12, "anchor": "start"}),
-        ("Tock", "Proposal", "expires", {"dx": 10, "dy": 22, "anchor": "start"}),
+        ("Tock", "Proposal", "expires", {"dx": 12, "dy": 34, "anchor": "start"}),
     ],
 )
 
@@ -119,13 +121,14 @@ FAILURE = dict(
     nodes=[
         ("Bob", 90, 50, "person"), ("Alice", 370, 50, "person"),
         ("Marthe", 90, 250, "bad"), ("Proposal", 370, 250, "res"), ("Thoth", 560, 250, "agent"),
-        ("FAQ", 370, 450, "res"),
+        ("FAQ", 560, 450, "res"),
     ],
     edges=[
         ("Bob", "Marthe", "asks", {"dx": 12, "anchor": "start"}),
-        ("Marthe", "FAQ", "edits, unreported", {"bad": 1, "dx": -14, "dy": 20, "anchor": "end"}),
+        ("Marthe", "FAQ", "edits, unreported", {"bad": 1, "dx": -14, "dy": 22, "anchor": "end"}),
         ("Marthe", "Proposal", "proposes, for Bob", {"deleg": 1}),
-        ("Thoth", "Proposal", "no flag", {}),
+        ("Thoth", "Proposal", "reads", {}),
+        ("Thoth", "FAQ", "checks: no contradiction", {"same": 1, "dx": -12, "dy": -16, "anchor": "end"}),
         ("Alice", "Proposal", "admits", {"dx": 12, "anchor": "start"}),
     ],
 )
