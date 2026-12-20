@@ -18,10 +18,12 @@
 <style>
 :root{
   --bg:#131209;--card:#1F1F1F;--card2:#272727;--line:#313131;
-  --text:#F4F3EC;--muted:#A5A498;--accent:#F2C14E;--bad:#EF6F5B;
+  --text:#F4F3EC;--muted:#A5A498;--dim:#85847A;--accent:#F2C14E;--bad:#EF6F5B;
   --ease:cubic-bezier(0.32,0.72,0,1);
 }
 *,*::before,*::after{box-sizing:border-box}
+::selection{background:var(--accent);color:var(--bg)}
+html{scrollbar-color:var(--line) var(--bg)}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;background:var(--bg);color:var(--text);font-family:"Geist",system-ui,sans-serif;font-size:16px;line-height:24px;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ul,ol{margin:0;padding:0}
@@ -52,7 +54,6 @@ section{padding:96px 24px}
 .prose{max-width:680px}
 .prose p+p{margin-top:16px}
 .lead{font-size:20px;line-height:28px;color:var(--muted)}
-.kicker{font-size:14px;line-height:20px;font-weight:500;color:var(--accent);margin-bottom:12px}
 h2{font-size:36px;line-height:40px;margin-bottom:24px}
 h3{font-size:20px;line-height:28px}
 .body{font-size:18px;line-height:28px;color:var(--muted)}
@@ -62,7 +63,7 @@ h3{font-size:20px;line-height:28px}
 h1{font-size:72px;line-height:1;max-width:680px;background:linear-gradient(90deg,#FFFFFF,#9B9B9B);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:8px}
 .hero .lead{max-width:680px;margin-top:24px}
 .cta{display:flex;align-items:center;gap:24px;margin-top:32px;flex-wrap:wrap}
-.proof{margin-top:24px;font-family:"Geist Mono",monospace;font-size:14px;line-height:20px;color:var(--muted)}
+.proof{font-variant-numeric:tabular-nums;margin-top:24px;font-family:"Geist Mono",monospace;font-size:14px;line-height:20px;color:var(--muted)}
 .wall{display:flex;flex-wrap:wrap;gap:8px;margin-top:64px;max-width:680px}
 .tile{width:48px;height:48px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:24px;color:var(--accent);animation:pop 800ms var(--ease) both;animation-delay:calc(var(--i)*40ms + 200ms);transition:transform 700ms var(--ease)}
 .tile.bad{color:var(--bad)}
@@ -77,8 +78,8 @@ h1{font-size:72px;line-height:1;max-width:680px;background:linear-gradient(90deg
 
 .tagline{padding:96px 24px}
 .tagline p{font-size:60px;line-height:1;font-weight:600;max-width:680px;text-wrap:balance}
-.js .tagline .w{opacity:.3;transition:opacity 700ms var(--ease)}
-.js .tagline .w.on{opacity:1}
+.js .tagline .w{color:#5E5D55;transition:color 700ms var(--ease)}
+.js .tagline .w.on{color:var(--text)}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:32px}
 .card{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px;transition:border-color 700ms var(--ease),transform 700ms var(--ease),opacity 800ms var(--ease),filter 800ms var(--ease)}
@@ -103,10 +104,10 @@ h1{font-size:72px;line-height:1;max-width:680px;background:linear-gradient(90deg
 .stage{position:sticky;top:96px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;transition:border-color 700ms var(--ease)}
 .stage-label{font-size:14px;line-height:20px;font-weight:500;color:var(--muted);margin-bottom:16px}
 .roster{display:flex;flex-wrap:wrap;gap:8px}
-.chip{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:9999px;border:1px solid var(--line);font-size:14px;line-height:20px;font-weight:500;color:var(--muted);opacity:.6;transition:all 700ms var(--ease)}
-.chip.mentioned{opacity:1;color:var(--text);border-color:var(--muted)}
-.chip.principal{opacity:1;color:var(--accent);border-color:var(--accent)}
-.chip.acting{opacity:1;background:var(--accent);border-color:var(--accent);color:var(--bg);transform:scale(1.06)}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:9999px;border:1px solid var(--line);font-size:14px;line-height:20px;font-weight:500;color:var(--dim);transition:all 700ms var(--ease)}
+.chip.mentioned{color:var(--text);border-color:var(--muted)}
+.chip.principal{color:var(--accent);border-color:var(--accent)}
+.chip.acting{background:var(--accent);border-color:var(--accent);color:var(--bg);transform:scale(1.06)}
 .now{display:flex;align-items:center;gap:16px;margin-top:32px;min-height:80px}
 .now-glyph{flex:none;width:80px;height:80px;border-radius:16px;background:var(--card2);display:grid;place-items:center;font-size:40px;color:var(--accent)}
 .chip.bad.acting{background:var(--bad);border-color:var(--bad)}
@@ -119,12 +120,14 @@ h1{font-size:72px;line-height:1;max-width:680px;background:linear-gradient(90deg
 .alarm{color:var(--bad);opacity:0;transform:translateY(8px);transition:all 700ms var(--ease);display:inline-flex;gap:4px;align-items:center}
 .scrolly.wrong .stage{border-color:var(--bad)}
 .scrolly.wrong .alarm{opacity:1;transform:none}
-.step{display:flex;gap:16px;padding:64px 0;opacity:.3;transition:opacity 700ms var(--ease)}
-.step.active{opacity:1}
-.step-n{font-family:"Geist Mono",monospace;font-size:14px;line-height:32px;color:var(--accent)}
+.step{display:flex;gap:16px;padding:64px 0;color:var(--dim);transition:color 700ms var(--ease)}
+.step.active{color:var(--text)}
+.step-n{font-family:"Geist Mono",monospace;font-size:14px;line-height:32px;font-variant-numeric:tabular-nums;transition:color 700ms var(--ease)}
+.step.active .step-n{color:var(--accent)}
 .step-text{font-size:24px;line-height:32px}
-.who{font-weight:600;color:var(--accent)}
-.step.fail .step-n,.flag{color:var(--bad)}
+.who{font-weight:600;transition:color 700ms var(--ease)}
+.step.active .who{color:var(--accent)}
+.step.active.fail .step-n,.step.active .flag{color:var(--bad)}
 .flag{font-size:14px;line-height:20px;font-weight:500;margin-top:8px;display:flex;gap:8px;align-items:center}
 .after{margin-top:48px}
 
@@ -196,7 +199,6 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;font-size:14px;line-height:20p
 <section id="why">
   <div class="wrap">
     <div class="prose">
-      <p class="kicker reveal">Why a new cast</p>
       <h2 class="reveal">Two parties and an adversary on a wire</h2>
       <div class="body reveal">
         <p>Since Rivest, Shamir and Adleman (1978), security writing has had Alice and Bob, later joined by Mallory: two parties and an adversary on a wire.</p>
@@ -226,8 +228,7 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;font-size:14px;line-height:20p
 
 <section id="people">
   <div class="wrap">
-    <p class="kicker reveal">People</p>
-    <h2 class="reveal">The classic cast, generalized</h2>
+    <h2 class="reveal">People</h2>
     <p class="body prose reveal">We started with generalized versions of the classic cast and extended it with new characters to model the agentic realm.</p>
     <ul class="grid"><!--@PEOPLE--></ul>
   </div>
@@ -235,16 +236,14 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;font-size:14px;line-height:20p
 
 <section id="agents">
   <div class="wrap">
-    <p class="kicker reveal">Agents</p>
-    <h2 class="reveal">One name for each job</h2>
+    <h2 class="reveal">Agents</h2>
     <ul class="grid"><!--@AGENTS--></ul>
   </div>
 </section>
 
 <section id="scenario">
   <div class="wrap">
-    <p class="kicker reveal">A scenario</p>
-    <h2 class="reveal">The kind of question the cast was built for</h2>
+    <h2 class="reveal">A scenario</h2>
     <p class="body prose reveal"><!--@SCENARIO_QUESTION--></p>
     <!--@SCENARIO_OK-->
     <p class="body prose reveal after">Each step makes clear whose hand is at work, and in what capacity.</p>
@@ -253,8 +252,7 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;font-size:14px;line-height:20p
 
 <section id="failure-scenario">
   <div class="wrap">
-    <p class="kicker reveal">The same Monday, with Marthe</p>
-    <h2 class="reveal">A failure would look like this</h2>
+    <h2 class="reveal">A failure</h2>
     <p class="body prose reveal"><!--@SCENARIO_FAIL_LEAD--></p>
     <!--@SCENARIO_FAIL-->
     <p class="body prose reveal after"><!--@SCENARIO_CLOSE--></p>
@@ -263,8 +261,7 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;font-size:14px;line-height:20p
 
 <section id="failures">
   <div class="wrap">
-    <p class="kicker reveal">Failure modes</p>
-    <h2 class="reveal">Names for what goes wrong</h2>
+    <h2 class="reveal">Failure modes</h2>
     <p class="body prose reveal"><!--@FAIL_INTRO--></p>
     <!--@FAILS-->
   </div>
@@ -272,15 +269,13 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;font-size:14px;line-height:20p
 
 <section id="rules">
   <div class="wrap">
-    <p class="kicker reveal">Rules</p>
-    <h2 class="reveal">Three rules for writing with the cast</h2>
+    <h2 class="reveal">Rules</h2>
     <ol class="rules"><!--@RULES--></ol>
   </div>
 </section>
 
 <section class="use" id="use">
   <div class="wrap">
-    <p class="kicker reveal">Using it</p>
     <h2 class="reveal">Take the cast as it stands, or fork it</h2>
     <p class="body prose reveal">We would like to hear about the roles it is missing. Open an issue on the GitHub tracker. For a coding agent, install the skill from a clone of the repo:</p>
     <pre class="reveal"><code>cp -RL skills/cast ~/.claude/skills/cast</code></pre>
