@@ -179,6 +179,7 @@ h1{font-size:clamp(44px,5.9vw,96px);line-height:1;letter-spacing:-0.02em}
 .close{background:var(--ink);padding:128px 0}
 .close h2{max-width:900px}
 .close p{font-size:22px;line-height:34px;max-width:680px;margin-top:32px}
+.close .sub{font-size:clamp(22px,2.6vw,36px);line-height:1.2;margin:12px 0 0;max-width:900px}
 .close pre{margin:32px 0 0;background:var(--deep);color:var(--paper);padding:20px 24px;overflow-x:auto;max-width:680px}
 .close code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;line-height:24px}
 .close .btn{background:var(--paper);color:var(--ink)}
@@ -343,9 +344,11 @@ footer .wrap{display:flex;gap:32px;flex-wrap:wrap}
 
 <section class="close" id="use">
   <div class="wrap">
-    <h2 class="reveal">Take the cast as it stands, or fork it</h2>
-    <p class="reveal">We would like to hear about the roles it is missing. Open an issue on the GitHub tracker. For a coding agent, install the skill from a clone of the repo:</p>
-    <pre class="reveal"><code>cp -RL skills/cast ~/.claude/skills/cast</code></pre>
+    <h2 class="reveal">Use it</h2>
+    <p class="sub reveal">Take the cast as it stands, or fork it</p>
+    <p class="reveal">We would like to hear about the roles it is missing. Open an issue on the GitHub tracker. For a coding agent, clone the repo and install the skill:</p>
+    <pre class="reveal"><code>git clone https://github.com/generallyuseful-ai/multiplayer-ai-cast
+cp -RL multiplayer-ai-cast/skills/cast ~/.claude/skills/cast</code></pre>
     <div class="cta reveal">
       <a class="btn" href="https://github.com/generallyuseful-ai/multiplayer-ai-cast/blob/main/CAST.md">Read the cast</a>
       <a href="https://github.com/generallyuseful-ai/multiplayer-ai-cast/issues">Open an issue</a>
