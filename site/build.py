@@ -257,7 +257,7 @@ def main():
         shutil.rmtree(OUT)
     OUT.mkdir()
     (OUT / "index.html").write_text(page)
-    for f in ("site/404.html", "CAST.md", "llms.txt"):
+    for f in ("site/404.html", "site/og.png", "CAST.md", "llms.txt"):
         shutil.copy(ROOT / f, OUT / pathlib.Path(f).name)
     (OUT / ".nojekyll").write_text("")
     print(f"built {OUT / 'index.html'}: {len(people)} people, {len(agents)} agents, {len(fails)} failure modes")

@@ -31,7 +31,7 @@ SMALL = [
     ),
     dict(
         title="Check, review, verdict",
-        caption="Cerberus checks the work. Thoth reads it and writes a judgment, but defers to a judge. Osiris gives the final verdict.",
+        caption="Cerberus checks receipts before a gate. Thoth reads the work and writes a judgment, but defers to a judge. Osiris gives the final verdict.",
         w=600, h=120,
         nodes=[("Change", 70, 70, "res"), ("Cerberus", 230, 70, "agent"), ("Thoth", 390, 70, "agent"), ("Osiris", 535, 70, "agent")],
         edges=[("Change", "Cerberus", "checks", {"dy": -32}), ("Cerberus", "Thoth", "reviews", {"dy": -32}), ("Thoth", "Osiris", "defers", {"dy": -32})],

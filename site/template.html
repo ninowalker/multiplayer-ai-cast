@@ -10,7 +10,8 @@
 <meta property="og:description" content="A shared cast of named actors for scenarios where people and AI agents work together.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://ninowalker.github.io/multiplayer-ai-cast/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://ninowalker.github.io/multiplayer-ai-cast/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#14202B">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314202B'/%3E%3Cpath d='M6 16h17m-6-6 6 6-6 6' fill='none' stroke='%23E0A03A' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,6 +48,8 @@ strong{font-weight:600}
 section{padding:128px 0}
 .head{text-align:center;margin-bottom:80px}
 h2{font-size:clamp(40px,6vw,76px);line-height:1.04;letter-spacing:-0.015em}
+.sub.quote{font-size:clamp(20px,2vw,28px);line-height:1.35;max-width:760px}
+.sub cite{display:block;font-style:normal;font-size:16px;font-weight:400;margin-top:12px}
 .sub{font-size:clamp(22px,2.6vw,36px);line-height:1.2;font-weight:300;margin:12px auto 0;max-width:900px;text-wrap:balance}
 .text{max-width:920px;margin:0 auto}
 .cols{columns:2;column-gap:64px}
@@ -251,13 +254,14 @@ footer .wrap{display:flex;gap:32px;flex-wrap:wrap}
   <div class="wrap">
     <div class="head">
       <h2 class="reveal">Why a new cast</h2>
-      <p class="sub reveal">Alice and Bob, circa 1978</p>
+      <p class="sub quote reveal">“Alice and Bob are the names of fictional characters used for convenience and to aid comprehension.” <cite><a href="https://en.wikipedia.org/wiki/Alice_and_Bob">Wikipedia</a></cite></p>
     </div>
     <div class="text cols reveal">
-      <p><span class="cap" aria-hidden="true">S</span><span class="sr">S</span>ince Rivest, Shamir and Adleman (1978), security writing has had Alice and Bob: two parties on a wire. They added a few others, like Mallory, Peggy, Victor, as adversary, prover, and verifier. But the party stayed small, and the actors ambiguously human or process.</p>
+      <p><span class="cap" aria-hidden="true">S</span><span class="sr">S</span>ince Rivest, Shamir and Adleman (1978), security writing has had Alice and Bob: two parties on a wire. Later authors added <a href="https://en.wikipedia.org/wiki/Alice_and_Bob">others</a>, like Mallory, as adversary, while the actors are ambiguously processes or humans.</p>
       <p>We build multiplayer software where people and AI agents work together in shared spaces, so our scenarios went beyond Alice and friends from day one. Ambiguity hurt. Without a normative cast and roles, we decided to build our own.</p>
-      <p>To model these, we attempted to leverage well-known priors, which turned out to be a challenge: we needed a lot of different actors to avoid conflating roles, ideally with one-word names. We favored non-human characters from contemporary Western culture, well-known literature or mythology.</p>
-      <p>Some of the names are cheeky by design. Talking about system design with Pinky and Igor is good fun.</p>
+      <p>Further, in multiplayer, we are talking about full actors in an environment or at its boundaries: they hold standing, act for others, and change shared state. These are old-new modes of operation and threat vectors, and we need names to reason about them efficiently. Because many of these actors are agentic, anthropomorphizing comes naturally. Enter Alice, Bob, and new friends.</p>
+      <p>To model these, we tried to borrow mostly non-human characters people already know, which turned out to be a challenge: we needed a lot of different actors to avoid conflation, ideally with one-word names. We favored characters from contemporary Western culture, well-known literature or mythology.</p>
+      <p>Many of the names are cheeky by design. Talking about system design with Igor, Pinky, and Vlad is good fun.</p>
     </div>
     <dl class="dims">
       <div class="reveal"><dt>Standing</dt><dd>What privilege does the actor have in the system, relative to a resource or operation? Owner, writer, reader, etc.</dd></div>
