@@ -122,6 +122,12 @@ def diagram(spec, cast, stepped=False):
             f'<path class="ln" d="{path}" pathLength="1"/><polygon class="hd" points="{head}"/>{lab}</g>'
         )
     nodes_svg = []
+    roles = spec.get("roles", {})
+    zones = "".join(
+        f'<g class="zone"><rect x="{zx}" y="{zy}" width="{zw}" height="{zh}"/>'
+        f'<text x="{zx + 2}" y="{zy - 10}">{esc(zl)}</text></g>'
+        for zl, zx, zy, zw, zh in spec.get("zones", [])
+    )
     for name, (x, y, kind, w) in pos.items():
         stack = ""
         if kind == "swarm":
@@ -132,11 +138,17 @@ def diagram(spec, cast, stepped=False):
         nodes_svg.append(
             f'<g class="node {kind}" data-name="{esc(name)}" data-first="{first.get(name, 1)}">{stack}'
             f'<rect x="{x - w / 2:.1f}" y="{y - NODE_H / 2:.1f}" width="{w}" height="{NODE_H}"/>'
-            f'<text x="{x}" y="{y + 6}" text-anchor="middle">{esc(name)}</text></g>'
+            f'<text x="{x}" y="{y + 6}" text-anchor="middle">{esc(name)}</text>'
+            + (
+                f'<text class="role" x="{x}" y="{y - NODE_H / 2 - 12 if y < spec["h"] * 0.7 else y + NODE_H / 2 + 22}" '
+                f'text-anchor="middle">{esc(roles[name])}</text>'
+                if name in roles else ""
+            )
+            + "</g>"
         )
     return (
         f'<svg class="flow" viewBox="0 0 {spec["w"]} {spec["h"]}" role="img" '
-        f'aria-label="{esc(spec.get("title", "Flow diagram"))}">{"".join(edges_svg)}{"".join(nodes_svg)}</svg>'
+        f'aria-label="{esc(spec.get("title", "Flow diagram"))}">{zones}{"".join(edges_svg)}{"".join(nodes_svg)}</svg>'
     )
 
 
@@ -231,6 +243,7 @@ def main():
 
     slots = {
         "COVER": diagram(flows.HAPPY, cast),
+        "MAP": diagram(flows.MAP, cast),
         "FLOWS": figures(flows.SMALL, cast),
         "FAIL_FLOWS": figures(flows.FAILS, cast, "bad"),
         "PEOPLE": index(people),

@@ -85,6 +85,29 @@ h1{font-size:clamp(44px,5.9vw,96px);line-height:1;letter-spacing:-0.02em}
 .onward svg{animation:nudge 1800ms var(--ease) infinite alternate}
 @keyframes nudge{to{transform:translateY(8px)}}
 
+.role{font-size:13px!important;font-weight:600!important;letter-spacing:.08em;text-transform:uppercase;fill:var(--y)!important}
+.zone rect{fill:none;stroke:var(--soft);stroke-width:1.5;stroke-dasharray:6 6}
+.zone text{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;fill:var(--soft)}
+.map{overflow-x:auto}
+.map .flow{min-width:980px}
+.maplegend{margin-top:32px;justify-content:center}
+.maphint{display:none;font-size:15px;color:var(--soft);margin-bottom:16px;text-align:center}
+
+/* index rail */
+.rail{display:none;position:fixed;left:12px;top:50%;transform:translateY(-50%);z-index:15;padding:12px 16px 12px 12px;mix-blend-mode:difference;border-radius:4px}
+.rail a{display:flex;align-items:center;gap:14px;height:18px;color:#fff;text-decoration:none;font-size:15px;line-height:20px;white-space:nowrap}
+.rail i{display:block;flex:none;width:16px;height:3px;border-radius:2px;background:currentColor;opacity:.5;transition:width 300ms var(--ease),opacity 300ms var(--ease)}
+.rail a.on i{width:32px;opacity:1}
+.rail span{display:none}
+.rail:hover,.rail:focus-within{mix-blend-mode:normal;background:var(--ink);box-shadow:0 8px 32px rgba(11,15,20,.35)}
+.rail:hover a,.rail:focus-within a{height:34px;color:var(--link)}
+.rail:hover a.on,.rail:focus-within a.on,.rail a:hover{color:var(--paper)}
+.rail:hover i,.rail:focus-within i{width:3px;height:18px;opacity:0}
+.rail:hover a.on i,.rail:focus-within a.on i{width:3px;opacity:1}
+.rail:hover span,.rail:focus-within span{display:inline}
+.rail :focus-visible{outline-color:var(--paper)}
+@media (min-width:1240px){.js .rail{display:block}}
+
 /* dimensions */
 .dims{max-width:920px;margin:80px auto 0;border-bottom:1px solid var(--rule)}
 .dims div{display:grid;grid-template-columns:240px 1fr;gap:32px;padding:24px 0;border-top:1px solid var(--rule)}
@@ -213,6 +236,7 @@ footer .wrap{display:flex;gap:32px;flex-wrap:wrap}
   .stage{top:0;z-index:5;padding:8px 0 12px;border-bottom:1px solid var(--rule)}
   .stage .flow{max-height:44vh;margin:0 auto}
   .legend{display:none}
+  .maphint{display:block}
   .step{padding:26vh 0;gap:12px}
   .step:first-child{padding-top:10vh}
   .step-n{width:36px;font-size:56px}
@@ -230,6 +254,20 @@ footer .wrap{display:flex;gap:32px;flex-wrap:wrap}
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
+<nav class="rail" aria-label="Contents">
+  <a href="#top"><i></i><span>Top</span></a>
+  <a href="#cast"><i></i><span>The cast</span></a>
+  <a href="#scenario"><i></i><span>A scenario</span></a>
+  <a href="#people"><i></i><span>People</span></a>
+  <a href="#agents"><i></i><span>Agents</span></a>
+  <a href="#flows"><i></i><span>Flows</span></a>
+  <a href="#failures"><i></i><span>Failure modes</span></a>
+  <a href="#failure-scenario"><i></i><span>A failure</span></a>
+  <a href="#rules"><i></i><span>Rules</span></a>
+  <a href="#why"><i></i><span>Why a new cast</span></a>
+  <a href="#use"><i></i><span>Use it</span></a>
+</nav>
+
 <main id="main">
 <section class="cover" id="top">
   <div class="top">
@@ -245,47 +283,34 @@ footer .wrap{display:flex;gap:32px;flex-wrap:wrap}
     </div>
     <div class="cover-art" aria-hidden="true"><!--@COVER--></div>
   </div>
-  <a class="onward" href="#why">Read on
+  <a class="onward" href="#cast">Read on
     <svg width="20" height="28" viewBox="0 0 20 28" aria-hidden="true"><path d="M10 2v22m-7-7 7 7 7-7" fill="none" stroke="currentColor" stroke-width="3"/></svg>
   </a>
 </section>
 
-<section id="why">
+<section id="cast">
   <div class="wrap">
     <div class="head">
-      <h2 class="reveal">Why a new cast</h2>
-      <p class="sub quote reveal">“Alice and Bob are the names of fictional characters used for convenience and to aid comprehension.” <cite><a href="https://en.wikipedia.org/wiki/Alice_and_Bob">Wikipedia</a></cite></p>
+      <h2 class="reveal">The cast</h2>
+      <p class="sub reveal">People, their agents, the gates and the shared resource</p>
     </div>
-    <div class="text cols reveal">
-      <p><span class="cap" aria-hidden="true">S</span><span class="sr">S</span>ince Rivest, Shamir and Adleman (1978), security writing has had Alice and Bob: two parties on a wire. Later authors added <a href="https://en.wikipedia.org/wiki/Alice_and_Bob">others</a>, like Mallory, as adversary, while the actors are ambiguously processes or humans.</p>
-      <p>We build multiplayer software where people and AI agents work together in shared spaces, so our scenarios went beyond Alice and friends from day one. Ambiguity hurt. Without a normative cast and roles, we decided to build our own.</p>
-      <p>Further, in multiplayer, we are talking about full actors in an environment or at its boundaries: they hold standing, act for others, and change shared state. These are old-new modes of operation and threat vectors, and we need names to reason about them efficiently. Because many of these actors are agentic, anthropomorphizing comes naturally. Enter Alice, Bob, and new friends.</p>
-      <p>To model these, we tried to borrow mostly non-human characters people already know, which turned out to be a challenge: we needed a lot of different actors to avoid conflation, ideally with one-word names. We favored characters from contemporary Western culture, well-known literature or mythology.</p>
-      <p>Many of the names are cheeky by design. Talking about system design with Igor, Pinky, and Vlad is good fun.</p>
-    </div>
-    <dl class="dims">
-      <div class="reveal"><dt>Standing</dt><dd>What privilege does the actor have in the system, relative to a resource or operation? Owner, writer, reader, etc.</dd></div>
-      <div class="reveal"><dt>Authority</dt><dd>Acting as principal or delegate?</dd></div>
-      <div class="reveal"><dt>Trigger</dt><dd>Autonomous or triggered. Triggered actors act when asked, some on a clock, and some on an event.</dd></div>
-      <div class="reveal"><dt>Duty</dt><dd>Obligations or function of the actor.</dd></div>
-      <div class="reveal"><dt>Failure mode</dt><dd>Ranging from ideal to incompetent to malicious.</dd></div>
-    </dl>
+    <p class="maphint">Scroll sideways to see the whole map.</p>
+    <div class="map reveal"><!--@MAP--></div>
+    <p class="legend maplegend reveal"><span class="k person">a person</span><span class="k agent">an agent</span><span class="k res">a resource</span><span class="k deleg">acting for someone</span></p>
+    <p class="narrow after reveal">A change travels left to right: someone asks, an agent proposes, the gates decide, and the resource changes. The failure modes are further down.</p>
   </div>
 </section>
 
-<section id="flows">
+<section id="scenario">
   <div class="wrap">
     <div class="head">
-      <h2 class="reveal">Flows</h2>
-      <p class="sub reveal">Delegation, handoff, fan out, checks, triggers and guards</p>
+      <h2 class="reveal">A scenario</h2>
+      <p class="sub reveal"><!--@SCENARIO_QUESTION--></p>
     </div>
-    <div class="figs"><!--@FLOWS--></div>
+    <!--@SCENARIO_OK-->
+    <p class="narrow after reveal">Each step makes clear whose hand is at work, and in what capacity.</p>
   </div>
 </section>
-
-<div class="band">
-  <div class="wrap"><p class="reveal">The names matter less than agreeing on them.</p></div>
-</div>
 
 <section id="people" class="people">
   <div class="wrap">
@@ -308,14 +333,13 @@ footer .wrap{display:flex;gap:32px;flex-wrap:wrap}
   </div>
 </section>
 
-<section id="scenario">
+<section id="flows">
   <div class="wrap">
     <div class="head">
-      <h2 class="reveal">A scenario</h2>
-      <p class="sub reveal"><!--@SCENARIO_QUESTION--></p>
+      <h2 class="reveal">Flows</h2>
+      <p class="sub reveal">Delegation, handoff, fan out, checks, triggers and guards</p>
     </div>
-    <!--@SCENARIO_OK-->
-    <p class="narrow after reveal">Each step makes clear whose hand is at work, and in what capacity.</p>
+    <div class="figs"><!--@FLOWS--></div>
   </div>
 </section>
 
@@ -347,6 +371,33 @@ footer .wrap{display:flex;gap:32px;flex-wrap:wrap}
   <div class="wrap">
     <div class="head"><h2 class="reveal">Rules</h2></div>
     <ol class="rules"><!--@RULES--></ol>
+  </div>
+</section>
+
+<div class="band">
+  <div class="wrap"><p class="reveal">The names matter less than agreeing on them.</p></div>
+</div>
+
+<section id="why">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="reveal">Why a new cast</h2>
+      <p class="sub quote reveal">“Alice and Bob are the names of fictional characters used for convenience and to aid comprehension.” <cite><a href="https://en.wikipedia.org/wiki/Alice_and_Bob">Wikipedia</a></cite></p>
+    </div>
+    <div class="text cols reveal">
+      <p><span class="cap" aria-hidden="true">S</span><span class="sr">S</span>ince Rivest, Shamir and Adleman (1978), security writing has had Alice and Bob: two parties on a wire. Later authors added <a href="https://en.wikipedia.org/wiki/Alice_and_Bob">others</a>, like Mallory, as adversary, while the actors are ambiguously processes or humans.</p>
+      <p>We build multiplayer software where people and AI agents work together in shared spaces, so our scenarios went beyond Alice and friends from day one. Ambiguity hurt. Without a normative cast and roles, we decided to build our own.</p>
+      <p>Further, in multiplayer, we are talking about full actors in an environment or at its boundaries: they hold standing, act for others, and change shared state. These are old-new modes of operation and threat vectors, and we need names to reason about them efficiently. Because many of these actors are agentic, anthropomorphizing comes naturally. Enter Alice, Bob, and new friends.</p>
+      <p>To model these, we tried to borrow mostly non-human characters people already know, which turned out to be a challenge: we needed a lot of different actors to avoid conflation, ideally with one-word names. We favored characters from contemporary Western culture, well-known literature or mythology.</p>
+      <p>Many of the names are cheeky by design. Talking about system design with Igor, Pinky, and Vlad is good fun.</p>
+    </div>
+    <dl class="dims">
+      <div class="reveal"><dt>Standing</dt><dd>What privilege does the actor have in the system, relative to a resource or operation? Owner, writer, reader, etc.</dd></div>
+      <div class="reveal"><dt>Authority</dt><dd>Acting as principal or delegate?</dd></div>
+      <div class="reveal"><dt>Trigger</dt><dd>Autonomous or triggered. Triggered actors act when asked, some on a clock, and some on an event.</dd></div>
+      <div class="reveal"><dt>Duty</dt><dd>Obligations or function of the actor.</dd></div>
+      <div class="reveal"><dt>Failure mode</dt><dd>Ranging from ideal to incompetent to malicious.</dd></div>
+    </dl>
   </div>
 </section>
 
@@ -386,6 +437,15 @@ cp -RL multiplayer-ai-cast/skills/cast ~/.claude/skills/cast</code></pre>
     });
   }, { threshold: 0.1 });
   document.querySelectorAll('.reveal').forEach(function (el) { reveal.observe(el); });
+
+  var links = [].slice.call(document.querySelectorAll('.rail a'));
+  var spy = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+    });
+  }, { rootMargin: '-50% 0px -50% 0px' });
+  links.forEach(function (a) { var t = document.querySelector(a.getAttribute('href')); if (t) spy.observe(t); });
 
   var narrow = window.matchMedia('(max-width: 900px)').matches;
   document.querySelectorAll('.scrolly').forEach(function (s) {

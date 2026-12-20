@@ -132,3 +132,42 @@ FAILURE = dict(
         ("Alice", "Proposal", "admits", {"dx": 12, "anchor": "start"}),
     ],
 )
+
+# The happy cast in one picture. roles: the label set beside each box. zones: (label, x, y, w, h).
+MAP = dict(
+    title="The cast and how its members relate",
+    w=1260, h=450,
+    roles={
+        "Alice": "owner", "Bob": "editor", "Carol": "viewer",
+        "Igor": "assistant", "Pinky": "assistant", "Ra": "orchestrator", "Thing": "worker", "Minions": "workers",
+        "Cerberus": "verifier", "Sphinx": "gatekeeper", "Thoth": "reviewer", "Osiris": "judge",
+        "Horus": "watchdog", "Tock": "scheduler", "Lucien": "maintainer",
+    },
+    zones=[("Gates", 706, 174, 340, 104)],
+    nodes=[
+        ("Alice", 70, 80, "person"), ("Igor", 230, 80, "agent"), ("Ra", 410, 80, "agent"), ("Minions", 600, 80, "swarm"),
+        ("Carol", 970, 80, "person"), ("Horus", 1150, 80, "agent"),
+        ("Bob", 70, 230, "person"), ("Pinky", 230, 230, "agent"), ("Thing", 410, 230, "agent"), ("Change", 600, 230, "res"),
+        ("Cerberus", 790, 230, "agent"), ("Sphinx", 970, 230, "agent"), ("Resource", 1150, 230, "res"),
+        ("Thoth", 600, 380, "agent"), ("Osiris", 790, 380, "agent"), ("Tock", 970, 380, "agent"), ("Lucien", 1150, 380, "agent"),
+    ],
+    edges=[
+        ("Alice", "Igor", "asks", {}),
+        ("Igor", "Ra", "for Alice", {"deleg": 1}),
+        ("Ra", "Minions", "dispatches", {}),
+        ("Minions", "Change", "propose", {"dx": 12, "anchor": "start"}),
+        ("Bob", "Pinky", "asks", {}),
+        ("Pinky", "Thing", "for Bob", {"deleg": 1}),
+        ("Thing", "Change", "proposes", {}),
+        ("Change", "Cerberus", "checks", {}),
+        ("Cerberus", "Sphinx", "pass", {}),
+        ("Sphinx", "Resource", "admits", {}),
+        ("Thoth", "Change", "reviews", {"dx": 12, "anchor": "start"}),
+        ("Thoth", "Osiris", "defers", {}),
+        ("Osiris", "Sphinx", "verdict", {"dx": 14, "dy": 16, "anchor": "start"}),
+        ("Carol", "Resource", "views, comments", {"dx": -18, "dy": -10, "anchor": "end"}),
+        ("Horus", "Resource", "watches", {"dx": 12, "anchor": "start"}),
+        ("Tock", "Resource", "on a clock", {"dx": -24, "dy": 16, "anchor": "end"}),
+        ("Lucien", "Resource", "on an event", {"dx": 12, "anchor": "start"}),
+    ],
+)
