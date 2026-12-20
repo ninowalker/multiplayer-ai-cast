@@ -230,15 +230,14 @@ def main():
     assert len(lists) == 2 and len(paras) == 4, "scenario section changed shape"
 
     slots = {
-        "COUNT_PEOPLE": str(len(people)),
-        "COUNT_AGENTS": str(len(agents)),
-        "COUNT_FAILS": str(len(fails)),
         "COVER": diagram(flows.HAPPY, cast),
         "FLOWS": figures(flows.SMALL, cast),
         "FAIL_FLOWS": figures(flows.FAILS, cast, "bad"),
         "PEOPLE": index(people),
         "AGENTS": index(agents),
+        "AGENT_NOTE": inline(blocks(sec["Agents"])[0]),
         "FAIL_INTRO": inline(blocks(sec["Failure modes"])[0]),
+        "FAIL_OUTRO": inline(blocks(sec["Failure modes"])[-1]),
         "FAILS": fail_html,
         "RULES": "".join(rules),
         "SCENARIO_QUESTION": inline(paras[1]),

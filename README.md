@@ -20,25 +20,28 @@ This is a happy path. Substitute Dogbert (the defective judge) for Osiris and yo
 
 ## Contents
 
-- [The page](https://generallyuseful-ai.github.io/multiplayer-ai-cast/): the essay, with the scenarios played step by step. Built from `CAST.md` by `site/build.py`.
+- [The page](https://ninowalker.github.io/multiplayer-ai-cast/): the essay, with the scenarios played step by step. Built from `CAST.md` by `site/build.py`.
 - [CAST.md](CAST.md): the cast, the rules and how to write a scenario with it.
 - [skills/cast](skills/cast): an agent skill that makes a coding agent use the cast when it writes scenarios.
 - [llms.txt](llms.txt): pointers for LLM tools.
 
 ## Install the skill
 
-For Claude Code, from a clone of this repo:
+For Claude Code:
 
 ```sh
-cp -RL skills/cast ~/.claude/skills/cast
+git clone https://github.com/ninowalker/multiplayer-ai-cast
+cp -RL multiplayer-ai-cast/skills/cast ~/.claude/skills/cast
 ```
 
 `-L` copies `CAST.md` into the skill; in the repo it is a symlink to the file at the root.
 
 ## Contributing
 
-Take the cast as it stands, or fork it. The names matter less than agreeing on them. If it is missing a role or a failure mode, [open an issue](https://github.com/generallyuseful-ai/multiplayer-ai-cast/issues).
+Take the cast as it stands, or fork it. The names matter less than agreeing on them. If it is missing a role or a failure mode, [open an issue](https://github.com/ninowalker/multiplayer-ai-cast/issues).
 
 ## License
 
-[CC BY 4.0](LICENSE).
+By [Nino Walker](https://github.com/ninowalker). Licensed [CC BY 4.0](LICENSE).
+
+Cite as: Nino Walker, "The multiplayer AI cast", https://github.com/ninowalker/multiplayer-ai-cast.

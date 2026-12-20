@@ -4,5 +4,5 @@
 
 ## Docs
 
-- [CAST.md](https://raw.githubusercontent.com/generallyuseful-ai/multiplayer-ai-cast/main/CAST.md): the cast tables, the rules and a worked scenario
-- [Agent skill](https://raw.githubusercontent.com/generallyuseful-ai/multiplayer-ai-cast/main/skills/cast/SKILL.md): instructions for an agent writing scenarios with the cast
+- [CAST.md](https://raw.githubusercontent.com/ninowalker/multiplayer-ai-cast/main/CAST.md): the cast tables, the rules and a worked scenario
+- [Agent skill](https://raw.githubusercontent.com/ninowalker/multiplayer-ai-cast/main/skills/cast/SKILL.md): instructions for an agent writing scenarios with the cast

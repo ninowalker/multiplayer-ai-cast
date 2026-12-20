@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alice and Bob in the age of multiplayer AI</title>
+<meta name="author" content="Nino Walker">
 <meta name="description" content="A shared cast of named actors for scenarios where people and AI agents work together: people, agents by role, and failure modes.">
 <meta property="og:title" content="Alice and Bob in the age of multiplayer AI">
 <meta property="og:description" content="A shared cast of named actors for scenarios where people and AI agents work together.">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://generallyuseful-ai.github.io/multiplayer-ai-cast/">
+<meta property="og:url" content="https://ninowalker.github.io/multiplayer-ai-cast/">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#14202B">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314202B'/%3E%3Cpath d='M6 16h17m-6-6 6 6-6 6' fill='none' stroke='%23E0A03A' stroke-width='4'/%3E%3C/svg%3E">
@@ -53,6 +54,7 @@ h2{font-size:clamp(40px,6vw,76px);line-height:1.04;letter-spacing:-0.015em}
 .cap{float:left;font-family:var(--serif);font-size:112px;line-height:.8;font-weight:600;padding:8px 12px 0 0;color:transparent;-webkit-text-stroke:2px var(--y)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .narrow{max-width:680px;margin:0 auto}
+.narrow.pre{margin-bottom:48px}
 .narrow p+p{margin-top:20px}
 .btn{display:inline-block;background:var(--ink);color:var(--paper);font-weight:600;padding:16px 28px;text-decoration:none;transition:transform 300ms var(--ease)}
 .btn:hover{transform:translateY(-3px)}
@@ -229,14 +231,14 @@ footer .wrap{display:flex;gap:32px;flex-wrap:wrap}
 <section class="cover" id="top">
   <div class="top">
     <span>The multiplayer AI cast</span>
-    <a href="https://github.com/generallyuseful-ai/multiplayer-ai-cast">GitHub</a>
+    <a href="https://github.com/ninowalker/multiplayer-ai-cast">GitHub</a>
   </div>
   <div class="cover-grid">
     <div>
       <h1>Alice and Bob<br>in the age of<br>multiplayer AI</h1>
       <hr>
-      <p class="byline">A shared cast of named actors for scenarios where people and AI agents work together.
-        <span><!--@COUNT_PEOPLE--> people · <!--@COUNT_AGENTS--> agents · <!--@COUNT_FAILS--> failure modes</span></p>
+      <p class="byline">A shared cast for scenarios where people and AI agents work together.
+        <span>By <a href="https://github.com/ninowalker">Nino Walker</a></span></p>
     </div>
     <div class="cover-art" aria-hidden="true"><!--@COVER--></div>
   </div>
@@ -249,20 +251,20 @@ footer .wrap{display:flex;gap:32px;flex-wrap:wrap}
   <div class="wrap">
     <div class="head">
       <h2 class="reveal">Why a new cast</h2>
-      <p class="sub reveal">Two parties and an adversary on a wire were enough in 1978</p>
+      <p class="sub reveal">Alice and Bob, circa 1978</p>
     </div>
     <div class="text cols reveal">
-      <p><span class="cap" aria-hidden="true">S</span><span class="sr">S</span>ince Rivest, Shamir and Adleman (1978), security writing has had Alice and Bob, later joined by Mallory: two parties and an adversary on a wire.</p>
-      <p>We build multiplayer software where people and AI agents work together in shared spaces, so our scenarios went beyond Alice and friends from day one. Without a normative cast and roles, we decided to build our own.</p>
+      <p><span class="cap" aria-hidden="true">S</span><span class="sr">S</span>ince Rivest, Shamir and Adleman (1978), security writing has had Alice and Bob: two parties on a wire. They added a few others, like Mallory, Peggy, Victor, as adversary, prover, and verifier. But the party stayed small, and the actors ambiguously human or process.</p>
+      <p>We build multiplayer software where people and AI agents work together in shared spaces, so our scenarios went beyond Alice and friends from day one. Ambiguity hurt. Without a normative cast and roles, we decided to build our own.</p>
       <p>To model these, we attempted to leverage well-known priors, which turned out to be a challenge: we needed a lot of different actors to avoid conflating roles, ideally with one-word names. We favored non-human characters from contemporary Western culture, well-known literature or mythology.</p>
-      <p>Some of the names are humorous by design. Talking about system design with Pinky and Igor is good fun.</p>
+      <p>Some of the names are cheeky by design. Talking about system design with Pinky and Igor is good fun.</p>
     </div>
     <dl class="dims">
-      <div class="reveal"><dt>Standing</dt><dd>What privilege does the actor have in the system or relative to a resource? Principal, delegate, owner, etc.</dd></div>
-      <div class="reveal"><dt>Delegation</dt><dd>An agent acts alone or for another actor.</dd></div>
-      <div class="reveal"><dt>Trigger</dt><dd>Some agents act when asked, some on a clock, and some on an event.</dd></div>
-      <div class="reveal"><dt>Function</dt><dd>A worker that does assigned work, a verifier that checks it, a reviewer that judges it and a gatekeeper that admits parties are different jobs with different authority.</dd></div>
-      <div class="reveal"><dt>Failure mode</dt><dd>Ranging from incompetent to malicious, agents fail in ways people rarely do.</dd></div>
+      <div class="reveal"><dt>Standing</dt><dd>What privilege does the actor have in the system, relative to a resource or operation? Owner, writer, reader, etc.</dd></div>
+      <div class="reveal"><dt>Authority</dt><dd>Acting as principal or delegate?</dd></div>
+      <div class="reveal"><dt>Trigger</dt><dd>Autonomous or triggered. Triggered actors act when asked, some on a clock, and some on an event.</dd></div>
+      <div class="reveal"><dt>Duty</dt><dd>Obligations or function of the actor.</dd></div>
+      <div class="reveal"><dt>Failure mode</dt><dd>Ranging from ideal to incompetent to malicious.</dd></div>
     </dl>
   </div>
 </section>
@@ -297,6 +299,7 @@ footer .wrap{display:flex;gap:32px;flex-wrap:wrap}
       <h2 class="reveal">Agents</h2>
       <p class="sub reveal">New characters for the agentic realm</p>
     </div>
+    <p class="narrow pre reveal"><!--@AGENT_NOTE--></p>
     <ul class="index"><!--@AGENTS--></ul>
   </div>
 </section>
@@ -331,6 +334,7 @@ footer .wrap{display:flex;gap:32px;flex-wrap:wrap}
     </div>
     <p class="narrow reveal"><!--@FAIL_INTRO--></p>
     <!--@FAILS-->
+    <p class="narrow after reveal"><!--@FAIL_OUTRO--></p>
     <div class="figs area"><!--@FAIL_FLOWS--></div>
   </div>
 </section>
@@ -347,11 +351,11 @@ footer .wrap{display:flex;gap:32px;flex-wrap:wrap}
     <h2 class="reveal">Use it</h2>
     <p class="sub reveal">Take the cast as it stands, or fork it</p>
     <p class="reveal">We would like to hear about the roles it is missing. Open an issue on the GitHub tracker. For a coding agent, clone the repo and install the skill:</p>
-    <pre class="reveal"><code>git clone https://github.com/generallyuseful-ai/multiplayer-ai-cast
+    <pre class="reveal"><code>git clone https://github.com/ninowalker/multiplayer-ai-cast
 cp -RL multiplayer-ai-cast/skills/cast ~/.claude/skills/cast</code></pre>
     <div class="cta reveal">
-      <a class="btn" href="https://github.com/generallyuseful-ai/multiplayer-ai-cast/blob/main/CAST.md">Read the cast</a>
-      <a href="https://github.com/generallyuseful-ai/multiplayer-ai-cast/issues">Open an issue</a>
+      <a class="btn" href="https://github.com/ninowalker/multiplayer-ai-cast/blob/main/CAST.md">Read the cast</a>
+      <a href="https://github.com/ninowalker/multiplayer-ai-cast/issues">Open an issue</a>
     </div>
   </div>
 </section>
@@ -359,8 +363,9 @@ cp -RL multiplayer-ai-cast/skills/cast ~/.claude/skills/cast</code></pre>
 
 <footer>
   <div class="wrap">
+    <span>By <a href="https://github.com/ninowalker">Nino Walker</a></span>
     <span>Licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
-    <a href="https://github.com/generallyuseful-ai/multiplayer-ai-cast">GitHub</a>
+    <a href="https://github.com/ninowalker/multiplayer-ai-cast">GitHub</a>
     <a href="llms.txt">llms.txt</a>
     <a href="#top">Back to top</a>
   </div>

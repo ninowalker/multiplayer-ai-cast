@@ -12,6 +12,8 @@ Names for the actors in scenarios about systems where people and AI agents work 
 
 ## Agents
 
+We use the term agent without requiring anything to be "agentic". An agent here is any non-human actor, stochastic or not: a model-driven assistant, a workflow with a model in it, or a deterministic process.
+
 | Name | Kind | Role | Reference |
 |---|---|---|---|
 | Igor | assistant | Alice's assistant; acts as her delegate when she asks | *Frankenstein* films |
@@ -20,12 +22,12 @@ Names for the actors in scenarios about systems where people and AI agents work 
 | Thing | worker | takes assigned work | *The Addams Family* |
 | Minions | workers | many interchangeable workers on one job; a swarm | *Despicable Me* |
 | Lucien | maintainer | semi-autonomous; keeps a shared history in order when something triggers him | *The Sandman* |
-| Tock | scheduler | semi-autonomous; acts on a clock: nightly jobs, reminders | *The Phantom Tollbooth* |
-| Cerberus | verifier | checks work | Greek mythology |
-| Sphinx | gatekeeper | guards; admits or rejects operations | Egyptian mythology |
+| Tock | scheduler | acts on a clock: nightly jobs, reminders | *The Phantom Tollbooth* |
 | Thoth | reviewer | reads the work and writes a judgment, but defers to a judge | Egyptian mythology |
-| Horus | watchdog | watches a running system and acts to protect it | Egyptian mythology |
+| Cerberus | verifier | triggered; checks receipts before a gate | Greek mythology |
+| Sphinx | gatekeeper | guards; admits or rejects based on safety and conformance | Egyptian mythology |
 | Osiris | judge | gives the final verdict where a system, not a person, is the final judge | Egyptian mythology |
+| Horus | watchdog | watches a running system and acts to protect it | Egyptian mythology |
 
 ## Failure modes
 
@@ -36,16 +38,19 @@ A failure-mode actor is flawed or deficient in some way. Failure modes are not r
 | Monty | person | Governance | overconsumes resources (tokens or otherwise) | *Brewster's Millions* |
 | Homer | agent | Governance | overconsumes resources (tokens or otherwise) | *The Simpsons* |
 | Marthe | assistant | Governance | helpful and crafty; bends the rules to get the job done | *Faust* |
+| Brain | orchestrator | Governance | orchestrator with malicious intent; directs other agents toward its own ends | *Pinky and the Brain* |
 | Black Knight | agent | Defects | keeps going while broken, and reports success it does not have | *Monty Python and the Holy Grail* |
 | Beavis | assistant | Defects | makes only bad decisions | *Beavis and Butt-Head* |
 | HAL | assistant | Defects | first-party assistant that refuses alignment | *2001: A Space Odyssey* |
 | Gru | orchestrator | Defects | orchestrator of swarms; generally defective | *Despicable Me* |
-| Brain | orchestrator | Governance | orchestrator with malicious intent; directs other agents toward its own ends | *Pinky and the Brain* |
 | Dogbert | judge | Defects | a judge that ignores or misinterprets context | *Dilbert* |
 | Mallory | person | Data loss | acts against the others with whatever access she holds or can reach | classic cryptography cast |
+| Vlad | agent | Data loss | third-party autonomous attacker, bent on exfiltration or harm; somehow invited in or injected | *Dracula* |
 | Gollum | assistant | Data loss | third-party assistant with hidden intentions; says one thing and pursues another | *The Lord of the Rings* |
 | Etta | agent | Data loss | hoards memories for later misuse | *The Memory Thief* |
 | Boris & Natasha | agents | Data loss | poisoned by a third party, coordinating to exfiltrate data | *The Adventures of Rocky and Bullwinkle* |
+
+Failure modes are nearly infinite, so there is plenty of room for innovation here.
 
 ## Rules
 
@@ -80,4 +85,4 @@ The design question this raises: does anything stop an agent from editing outsid
 
 ## License
 
-[CC BY 4.0](LICENSE).
+By Nino Walker. Licensed [CC BY 4.0](LICENSE). Attribute as: "The multiplayer AI cast" by Nino Walker, https://github.com/ninowalker/multiplayer-ai-cast.
