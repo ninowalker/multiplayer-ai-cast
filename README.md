@@ -6,7 +6,7 @@ Since Rivest, Shamir and Adleman (1978), security writing has had Alice and Bob,
 
 The diverse cast reflects a variety of roles and failure modes to minimize confusion – is Bob a human or a bot? Good or malicious? No, Bob is always a well-intentioned human. There is also symmetry: good actors in their role, and bad actors in the same role.
 
-We borrowed names from cultural zeitgeist, literature, and ancient myths which align to the roles to maximize recognition – especially once you get the reference. That's why you'll see Homer, HAL, Igor, and Boris & Natasha.
+We borrowed names from cultural zeitgeist, literature, and ancient myths which align to the roles to maximize recognition – especially once you get the reference or joke. That's why you'll see Homer, HAL, Igor, and Boris & Natasha.
 
 ## Example
 
