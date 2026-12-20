@@ -40,6 +40,7 @@ A failure-mode actor is flawed or deficient in some way. Failure modes are not r
 | Beavis | assistant | Defects | makes only bad decisions | *Beavis and Butt-Head* |
 | HAL | assistant | Defects | first-party assistant that refuses alignment | *2001: A Space Odyssey* |
 | Gru | orchestrator | Defects | orchestrator of swarms; generally defective | *Despicable Me* |
+| Brain | orchestrator | Governance | orchestrator with malicious intent; directs other agents toward its own ends | *Pinky and the Brain* |
 | Dogbert | judge | Defects | a judge that ignores or misinterprets context | *Dilbert* |
 | Mallory | person | Data loss | acts against the others with whatever access she holds or can reach | classic cryptography cast |
 | Gollum | assistant | Data loss | third-party assistant with hidden intentions; says one thing and pursues another | *The Lord of the Rings* |
