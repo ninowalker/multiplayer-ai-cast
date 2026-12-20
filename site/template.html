@@ -67,8 +67,13 @@ h2{font-size:clamp(40px,6vw,76px);line-height:1.04;letter-spacing:-0.015em}
 .cover{background:var(--ink);min-height:100vh;padding:0;display:flex;flex-direction:column;--halo:var(--ink)}
 .top{display:flex;justify-content:space-between;align-items:center;padding:28px 40px;font-size:16px;line-height:24px;font-weight:600}
 .cover-grid{flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:end;padding:0 40px 56px;max-width:1400px;width:100%;margin:0 auto}
-h1{font-size:clamp(44px,5.9vw,96px);line-height:1;letter-spacing:-0.02em}
-.cover hr{border:0;border-top:4px solid var(--paper);width:min(320px,60%);margin:40px 0 20px}
+h1{font-size:clamp(44px,5.2vw,84px);line-height:1;letter-spacing:-0.02em}
+.cover hr{border:0;border-top:4px solid var(--paper);width:min(320px,60%);margin:32px 0 20px}
+.lede{font-size:17px;line-height:27px;max-width:560px;margin-top:20px;color:#C9D2DA}
+.cover .cta{margin-top:28px}
+.cover .btn{background:var(--paper);color:var(--ink)}
+.cover-grid{align-items:center!important}
+.maptitle{font-size:28px;line-height:32px;margin-bottom:32px;text-align:center}
 .byline{font-size:16px;line-height:24px;max-width:440px}
 .byline span{display:block;font-weight:600;font-variant-numeric:tabular-nums;margin-top:8px}
 .cover-art{align-self:center}
@@ -165,8 +170,6 @@ h1{font-size:clamp(44px,5.9vw,96px);line-height:1;letter-spacing:-0.02em}
 .area{margin-top:80px}
 .area-h{font-size:28px;line-height:32px;font-weight:700;margin-bottom:24px}
 .area-h::before{content:"";display:block;width:72px;height:10px;background:var(--bad);margin-bottom:16px}
-.people .entry{grid-template-columns:minmax(0,300px) 150px minmax(0,1fr)}
-.people .ref{display:none}
 
 /* scenarios */
 .scrolly{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:64px;align-items:start;margin-top:40px}
@@ -239,7 +242,7 @@ footer .wrap{display:flex;gap:32px;flex-wrap:wrap}
   .cols{columns:1}
   .dims div{grid-template-columns:1fr;gap:4px}
   .figs{grid-template-columns:1fr;gap:64px}
-  .entry,.people .entry{grid-template-columns:1fr;gap:2px;padding:16px 0}
+  .entry{grid-template-columns:1fr;gap:2px;padding:16px 0}
   .name{font-size:28px;line-height:34px}
   .ref{text-align:left}
   .scrolly{grid-template-columns:1fr;gap:0}
@@ -270,7 +273,6 @@ footer .wrap{display:flex;gap:32px;flex-wrap:wrap}
   <a href="#scenario"><i></i><span>A scenario</span></a>
   <a href="#people"><i></i><span>People</span></a>
   <a href="#agents"><i></i><span>Agents</span></a>
-  <a href="#flows"><i></i><span>Flows</span></a>
   <a href="#failures"><i></i><span>Failure modes</span></a>
   <a href="#failure-scenario"><i></i><span>A failure</span></a>
   <a href="#rules"><i></i><span>Rules</span></a>
@@ -290,24 +292,26 @@ footer .wrap{display:flex;gap:32px;flex-wrap:wrap}
       <hr>
       <p class="byline">A shared cast for scenarios where people and AI agents work together.
         <span>By <a href="https://github.com/ninowalker">Nino Walker</a></span></p>
+      <p class="lede">Enterprise AI is becoming multiplayer, and security and quality concerns are driving separation of duties and least privilege deep into system architecture. This page introduces a cast, inspired by Alice and Bob from networking and cryptography, to help articulate scenarios across actors with different roles and dispositions, and against common failure modes and threats.</p>
+      <div class="cta">
+        <a class="btn" href="#cast">Tell me more</a>
+        <a href="https://github.com/ninowalker/multiplayer-ai-cast/blob/main/CAST.md">Read the spec</a>
+      </div>
     </div>
     <div class="cover-art" aria-hidden="true"><!--@COVER--></div>
   </div>
-  <a class="onward" href="#cast">Read on
-    <svg width="20" height="28" viewBox="0 0 20 28" aria-hidden="true"><path d="M10 2v22m-7-7 7 7 7-7" fill="none" stroke="currentColor" stroke-width="3"/></svg>
-  </a>
 </section>
 
 <section id="cast">
   <div class="wrap">
     <div class="head">
-      <h2 class="reveal">The cast</h2>
-      <p class="sub reveal">People, their agents, the gates and the shared resource</p>
+      <h2 class="reveal">The cast at a glance</h2>
+      <p class="sub quote reveal">“Alice and Bob are the names of fictional characters used for convenience and to aid comprehension.” <cite><a href="https://en.wikipedia.org/wiki/Alice_and_Bob">Wikipedia</a></cite></p>
     </div>
+    <h3 class="maptitle reveal">The good actors at work</h3>
     <p class="maphint">Scroll sideways to see the whole map.</p>
     <div class="map reveal"><!--@MAP--></div>
     <p class="legend maplegend reveal"><span class="k person">a person</span><span class="k agent">an agent</span><span class="k res">a resource</span><span class="k deleg">acting for someone</span></p>
-    <p class="narrow after reveal">A change travels left to right: someone asks, an agent proposes, the gates decide, and the resource changes. The failure modes are further down.</p>
   </div>
 </section>
 
@@ -326,9 +330,10 @@ footer .wrap{display:flex;gap:32px;flex-wrap:wrap}
   <div class="wrap">
     <div class="head">
       <h2 class="reveal">People</h2>
-      <p class="sub reveal">The classic cast, generalized</p>
+      <p class="sub reveal">Meet the humans</p>
     </div>
     <ul class="index"><!--@PEOPLE--></ul>
+    <p class="narrow after reveal"><!--@PEOPLE_NOTE--></p>
   </div>
 </section>
 
@@ -336,20 +341,12 @@ footer .wrap{display:flex;gap:32px;flex-wrap:wrap}
   <div class="wrap">
     <div class="head">
       <h2 class="reveal">Agents</h2>
-      <p class="sub reveal">New characters for the agentic realm</p>
+      <p class="sub reveal">Meet the robots</p>
     </div>
     <p class="narrow pre reveal"><!--@AGENT_NOTE--></p>
     <ul class="index"><!--@AGENTS--></ul>
-  </div>
-</section>
-
-<section id="flows">
-  <div class="wrap">
-    <div class="head">
-      <h2 class="reveal">Flows</h2>
-      <p class="sub reveal">Delegation, handoff, fan out, checks, triggers and guards</p>
-    </div>
-    <div class="figs"><!--@FLOWS--></div>
+    <p class="narrow after reveal">Below are the cast, demonstrating typical interaction patterns.</p>
+    <div class="figs area"><!--@FLOWS--></div>
   </div>
 </section>
 
@@ -385,14 +382,13 @@ footer .wrap{display:flex;gap:32px;flex-wrap:wrap}
 </section>
 
 <div class="band">
-  <div class="wrap"><p class="reveal">The names matter less than agreeing on them.</p></div>
+  <div class="wrap"><p class="reveal">The names matter less than agreeing on having them.</p></div>
 </div>
 
 <section id="why">
   <div class="wrap">
     <div class="head">
       <h2 class="reveal">Why a new cast</h2>
-      <p class="sub quote reveal">“Alice and Bob are the names of fictional characters used for convenience and to aid comprehension.” <cite><a href="https://en.wikipedia.org/wiki/Alice_and_Bob">Wikipedia</a></cite></p>
     </div>
     <div class="text cols reveal">
       <p><span class="cap" aria-hidden="true">S</span><span class="sr">S</span>ince Rivest, Shamir and Adleman (1978), security writing has had Alice and Bob: two parties on a wire. Later authors added <a href="https://en.wikipedia.org/wiki/Alice_and_Bob">others</a>, like Mallory, as adversary, while the actors are ambiguously processes or humans.</p>

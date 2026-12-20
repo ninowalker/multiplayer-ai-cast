@@ -162,14 +162,14 @@ def figures(specs, cast, cls=""):
 
 # ---------- cast index ----------
 
-def index(rows, cls=""):
+def index(rows, cls="", bad=()):
     out = []
     for r in rows:
         kind = r.get("kind", "person")
         desc = r.get("role") or r.get("failure")
         ref = r.get("reference", "")
         out.append(
-            f'<li class="entry reveal {cls}"><h3 class="name">{esc(r["name"])}</h3>'
+            f'<li class="entry reveal {cls}{" bad" if r["name"] in bad else ""}"><h3 class="name">{esc(r["name"])}</h3>'
             f'<p class="kind">{esc(kind)}</p><p class="desc">{inline(desc)}</p>'
             f'<p class="ref">{inline(ref)}</p></li>'
         )
@@ -214,7 +214,8 @@ def main():
     cast = {r["name"]: "person" for r in people}
     cast.update({r["name"]: r["kind"] for r in agents})
     cast.update({r["name"]: r["kind"] for r in fails})
-    bad = {r["name"] for r in fails}
+    villains = {r["name"] for r in people if "well intentioned" not in r["role"]}
+    bad = {r["name"] for r in fails} | villains
 
     areas = []
     for r in fails:
@@ -246,7 +247,8 @@ def main():
         "MAP": diagram(flows.MAP, cast),
         "FLOWS": figures(flows.SMALL, cast),
         "FAIL_FLOWS": figures(flows.FAILS, cast, "bad"),
-        "PEOPLE": index(people),
+        "PEOPLE": index(people, bad=villains),
+        "PEOPLE_NOTE": inline(blocks(sec["People"])[-1]),
         "AGENTS": index(agents),
         "AGENT_NOTE": inline(blocks(sec["Agents"])[0]),
         "FAIL_INTRO": inline(blocks(sec["Failure modes"])[0]),

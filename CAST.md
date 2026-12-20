@@ -4,15 +4,19 @@ Names for the actors in scenarios about systems where people and AI agents work 
 
 ## People
 
-| Name | Role |
-|---|---|
-| Alice | resource owner |
-| Bob | resource editor |
-| Carol | resource viewer (commenter, suggester, etc.) |
+| Name | Role | Reference |
+|---|---|---|
+| Alice | resource owner; well intentioned | Original cast |
+| Bob | resource editor; well intentioned | Original cast |
+| Carol | resource viewer (commenter, suggester, etc.); well intentioned | Original cast |
+| Mallory | acts against the others with whatever access she holds or can reach | Extended cast |
+| Monty | overconsumes resources (tokens or otherwise) | *Brewster's Millions* |
+
+In the original, Alice and Bob were anthropomorphized processes. For our purposes, they are human. Further, there is a full extended cast to Alice and Bob in published literature – feel free to adopt them, while being clear if they are human or non-human.
 
 ## Agents
 
-We use the term agent without requiring anything to be "agentic". An agent here is any non-human actor, stochastic or not: a model-driven assistant, a workflow with a model in it, or a deterministic process.
+We use the term "agent" without requiring anything to be "agentic". An agent here is any non-human actor, stochastic or not: a model-driven assistant, a workflow with a model in it, or a deterministic process.
 
 | Name | Kind | Role | Reference |
 |---|---|---|---|
@@ -35,7 +39,6 @@ A failure-mode actor is flawed or deficient in some way. Many failure modes are 
 
 | Name | Kind | Area | Failure | Reference |
 |---|---|---|---|---|
-| Monty | person | Governance | overconsumes resources (tokens or otherwise) | *Brewster's Millions* |
 | Homer | agent | Governance | overconsumes resources (tokens or otherwise) | *The Simpsons* |
 | Marthe | assistant | Governance | helpful and crafty; bends the rules to get the job done | *Faust* |
 | Brain | orchestrator | Governance | orchestrator with malicious intent; directs other agents toward its own ends | *Pinky and the Brain* |
@@ -44,7 +47,6 @@ A failure-mode actor is flawed or deficient in some way. Many failure modes are 
 | HAL | assistant | Defects | first-party assistant that refuses alignment | *2001: A Space Odyssey* |
 | Gru | orchestrator | Defects | orchestrator of swarms; generally defective | *Despicable Me* |
 | Dogbert | judge | Defects | a judge that ignores or misinterprets context | *Dilbert* |
-| Mallory | person | Data loss | acts against the others with whatever access she holds or can reach | classic cryptography cast |
 | Vlad | agent | Data loss | third-party autonomous attacker, bent on exfiltration or harm; somehow invited in or injected | *Dracula* |
 | Gollum | assistant | Data loss | third-party assistant with hidden intentions; says one thing and pursues another | *The Lord of the Rings* |
 | Etta | agent | Data loss | hoards memories for later misuse | *The Memory Thief* |
