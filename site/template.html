@@ -106,7 +106,17 @@ h1{font-size:clamp(44px,5.9vw,96px);line-height:1;letter-spacing:-0.02em}
 .rail:hover a.on i,.rail:focus-within a.on i{width:3px;opacity:1}
 .rail:hover span,.rail:focus-within span{display:inline}
 .rail :focus-visible{outline-color:var(--paper)}
-@media (min-width:1240px){.js .rail{display:block}}
+@media (min-width:901px){
+  .wrap{max-width:1208px;padding:0 64px}
+  .top{padding:28px 64px}
+  .cover-grid{padding:0 64px 56px}
+}
+@media (min-width:1240px){
+  .js .rail{display:block}
+  .wrap{max-width:1288px;padding:0 104px}
+  .top{padding:28px 104px}
+  .cover-grid{padding:0 104px 56px;max-width:1528px}
+}
 
 /* dimensions */
 .dims{max-width:920px;margin:80px auto 0;border-bottom:1px solid var(--rule)}

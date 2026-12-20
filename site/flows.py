@@ -165,7 +165,7 @@ MAP = dict(
         ("Thoth", "Change", "reviews", {"dx": 12, "anchor": "start"}),
         ("Thoth", "Osiris", "defers", {}),
         ("Osiris", "Sphinx", "verdict", {"dx": 14, "dy": 16, "anchor": "start"}),
-        ("Carol", "Resource", "views, comments", {"dx": -18, "dy": -10, "anchor": "end"}),
+        ("Carol", "Resource", "views, comments", {"dx": -34, "dy": -4, "anchor": "end"}),
         ("Horus", "Resource", "watches", {"dx": 12, "anchor": "start"}),
         ("Tock", "Resource", "on a clock", {"dx": -24, "dy": 16, "anchor": "end"}),
         ("Lucien", "Resource", "on an event", {"dx": 12, "anchor": "start"}),
