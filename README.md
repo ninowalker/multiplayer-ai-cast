@@ -2,11 +2,21 @@
 
 A shared cast of named actors for scenarios about systems where people and AI agents work together.
 
-Since Rivest, Shamir and Adleman (1978), security writing has had Alice and Bob, later joined by Mallory: two parties and an adversary on a wire. A multiplayer system with agents has more kinds of actor. An assistant acts for a person, an orchestrator dispatches workers, a verifier checks their work, a scheduler acts on a clock, and agents fail in ways people rarely do. This cast gives each of those roles a name, so a scenario shows who acted, for whom, and in what capacity:
+Since Rivest, Shamir and Adleman (1978), security writing has had Alice and Bob, later joined by Mallory: two parties and an adversary on a wire. A multiplayer system with agents has more kinds of actor. This cast gives each of those roles a name and a disposition.
 
-> Pinky, for Bob, writes the change and proposes it. Cerberus (verifier) runs the document's checks. Thoth (reviewer) writes that the new prices contradict the FAQ. Alice rejects the proposal.
+The diverse cast reflects a variety of roles and failure modes to minimize confusion – is Bob a human or a bot? No, Bob is always human. There is also symmetry: good actors in their role, and bad actors in the same role.
 
-Several of the names are funny by design. A design review with Pinky, Igor and the Black Knight in it is more fun, and the names stick.
+We borrowed names from cultural zeitgeist, literature, and ancient myths which align to the roles to maximize recognition – especially once you get the reference. That's why you'll see Homer, HAL, Igor, and Boris & Natasha.
+
+## Example
+
+1. Alice asks Igor to review the client meeting transcripts and post a summary to a channel.
+2. Igor, for Alice, reads the transcripts and prepares a report.
+3. Igor's report is checked by Thoth (reviewer) for sensitive data.
+4. Osiris (judge) determines the flagged issues are grounds for rejection. Igor's post is denied.
+5. Igor reports the problem to Alice.
+
+This is a happy path. Substitute Dogbert (the defective judge) for Osiris and you have a failure mode to account for.
 
 ## Contents
 
