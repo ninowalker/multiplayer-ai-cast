@@ -1,26 +1,18 @@
 #!/usr/bin/env python3
 """Render the page from CAST.md. CAST.md is the source for every table, rule and scenario step."""
 import html
+import math
 import pathlib
 import re
 import shutil
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import flows  # noqa: E402
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "_site"
-
-# One generic glyph per name (Phosphor icon names). Names without one get DEFAULT_ICON.
-ICONS = {
-    "Alice": "crown", "Bob": "pencil-simple", "Carol": "eye",
-    "Igor": "flask", "Pinky": "mouse-simple", "Ra": "sun", "Thing": "hand",
-    "Minions": "users-three", "Lucien": "books", "Tock": "clock", "Cerberus": "dog",
-    "Sphinx": "question", "Thoth": "feather", "Horus": "eyes", "Osiris": "scales",
-    "Monty": "money", "Homer": "hamburger", "Marthe": "mask-happy",
-    "Black Knight": "sword", "Beavis": "fire", "HAL": "record", "Gru": "rocket",
-    "Brain": "brain", "Dogbert": "gavel", "Mallory": "detective", "Gollum": "fish",
-    "Etta": "vault", "Boris & Natasha": "binoculars",
-}
-DEFAULT_ICON = "user-circle"
+NODE_H = 44
 
 
 def esc(s):
@@ -64,68 +56,136 @@ def olist(block):
     return items
 
 
-def icon(name):
-    return ICONS.get(name, DEFAULT_ICON)
+# ---------- diagrams ----------
+
+def node_w(label):
+    return max(76, int(len(label) * 10.6) + 34)
 
 
-def card(row, i, cls=""):
-    name = row["name"]
-    kind = row.get("kind", "person")
-    desc = row.get("role") or row.get("failure")
-    ref = row.get("reference", "")
-    ref_html = f'<p class="ref">{inline(ref)}</p>' if ref else ""
+def clip(cx, cy, tx, ty, hw, hh, gap=7):
+    dx, dy = tx - cx, ty - cy
+    d = math.hypot(dx, dy) or 1
+    s = min(hw / abs(dx) if dx else 1e9, hh / abs(dy) if dy else 1e9)
+    return cx + dx * s + dx / d * gap, cy + dy * s + dy / d * gap
+
+
+def diagram(spec, cast, stepped=False):
+    pos = {}
+    for name, x, y, kind in spec["nodes"]:
+        if kind != "res":
+            assert name in cast, f"diagram node is not a cast name: {name}"
+        pos[name] = (x, y, kind, node_w(name))
+    first = {}
+    edges_svg = []
+    for i, (a, b, label, o) in enumerate(spec["edges"]):
+        n = i + 1
+        ax, ay, _, aw = pos[a]
+        bx, by, _, bw = pos[b]
+        first.setdefault(a, n)
+        first.setdefault(b, n)
+        curve = o.get("curve", 0)
+        mx, my = (ax + bx) / 2, (ay + by) / 2
+        if curve:
+            d = math.hypot(bx - ax, by - ay) or 1
+            px, py = -(by - ay) / d, (bx - ax) / d
+            cx, cy = mx + px * curve * 2, my + py * curve * 2
+            sx, sy = clip(ax, ay, cx, cy, aw / 2, NODE_H / 2)
+            ex, ey = clip(bx, by, cx, cy, bw / 2, NODE_H / 2, gap=9)
+            path = f"M{sx:.1f},{sy:.1f} Q{cx:.1f},{cy:.1f} {ex:.1f},{ey:.1f}"
+            lx, ly = 0.25 * sx + 0.5 * cx + 0.25 * ex, 0.25 * sy + 0.5 * cy + 0.25 * ey
+            ang = math.atan2(ey - cy, ex - cx)
+        else:
+            sx, sy = clip(ax, ay, bx, by, aw / 2, NODE_H / 2)
+            ex, ey = clip(bx, by, ax, ay, bw / 2, NODE_H / 2, gap=9)
+            path = f"M{sx:.1f},{sy:.1f} L{ex:.1f},{ey:.1f}"
+            lx, ly = (sx + ex) / 2, (sy + ey) / 2
+            ang = math.atan2(ey - sy, ex - sx)
+        tip = (ex + math.cos(ang) * 2, ey + math.sin(ang) * 2)
+        left = (ex - math.cos(ang - 0.42) * 12, ey - math.sin(ang - 0.42) * 12)
+        right = (ex - math.cos(ang + 0.42) * 12, ey - math.sin(ang + 0.42) * 12)
+        head = " ".join(f"{p[0]:.1f},{p[1]:.1f}" for p in (tip, left, right))
+        horizontal = abs(by - ay) < abs(bx - ax) * 0.3
+        dx = o.get("dx", 0)
+        dy = o.get("dy", -12 if horizontal else 4)
+        anchor = o.get("anchor", "middle")
+        cls = "edge" + (" deleg" if o.get("deleg") else "") + (" bad" if o.get("bad") else "")
+        num = f'<tspan class="n">{n}</tspan> ' if stepped else ""
+        lab = ""
+        if label:
+            text = esc(label)
+            text = re.sub(r"(for \w+)$", r'<tspan class="for">\1</tspan>', text)
+            lab = f'<text class="lab" x="{lx + dx:.1f}" y="{ly + dy:.1f}" text-anchor="{anchor}">{num}{text}</text>'
+        under = f'<path class="hl" d="{path}" pathLength="1"/>' if o.get("deleg") else ""
+        edges_svg.append(
+            f'<g class="{cls}" data-step="{n}" data-a="{esc(a)}" data-b="{esc(b)}">{under}'
+            f'<path class="ln" d="{path}" pathLength="1"/><polygon class="hd" points="{head}"/>{lab}</g>'
+        )
+    nodes_svg = []
+    for name, (x, y, kind, w) in pos.items():
+        stack = ""
+        if kind == "swarm":
+            stack = "".join(
+                f'<rect class="back" x="{x - w / 2 + k:.1f}" y="{y - NODE_H / 2 - k:.1f}" width="{w}" height="{NODE_H}"/>'
+                for k in (10, 5)
+            )
+        nodes_svg.append(
+            f'<g class="node {kind}" data-name="{esc(name)}" data-first="{first.get(name, 1)}">{stack}'
+            f'<rect x="{x - w / 2:.1f}" y="{y - NODE_H / 2:.1f}" width="{w}" height="{NODE_H}"/>'
+            f'<text x="{x}" y="{y + 6}" text-anchor="middle">{esc(name)}</text></g>'
+        )
     return (
-        f'<li class="card reveal {cls}" style="--i:{i % 6}">'
-        f'<span class="glyph" aria-hidden="true"><i class="ph ph-{icon(name)}"></i></span>'
-        f'<div class="card-body"><p class="card-top"><span class="card-name">{esc(name)}</span>'
-        f'<span class="tag">{esc(kind)}</span></p>'
-        f'<p class="card-desc">{inline(desc)}</p>{ref_html}</div></li>'
+        f'<svg class="flow" viewBox="0 0 {spec["w"]} {spec["h"]}" role="img" '
+        f'aria-label="{esc(spec.get("title", "Flow diagram"))}">{"".join(edges_svg)}{"".join(nodes_svg)}</svg>'
     )
 
 
-def scenario(steps, cast, sid, label, bad):
+def figures(specs, cast, cls=""):
+    return "".join(
+        f'<figure class="fig reveal {cls}"><h3>{esc(s["title"])}</h3>{diagram(s, cast)}'
+        f'<figcaption>{esc(s["caption"])}</figcaption></figure>'
+        for s in specs
+    )
+
+
+# ---------- cast index ----------
+
+def index(rows, cls=""):
+    out = []
+    for r in rows:
+        kind = r.get("kind", "person")
+        desc = r.get("role") or r.get("failure")
+        ref = r.get("reference", "")
+        out.append(
+            f'<li class="entry reveal {cls}"><h3 class="name">{esc(r["name"])}</h3>'
+            f'<p class="kind">{esc(kind)}</p><p class="desc">{inline(desc)}</p>'
+            f'<p class="ref">{inline(ref)}</p></li>'
+        )
+    return "".join(out)
+
+
+# ---------- scenarios ----------
+
+def scenario(steps, cast, spec, sid, bad):
     names = sorted(cast, key=len, reverse=True)
     pat = re.compile(r"(?<![\w])(" + "|".join(re.escape(n) for n in names) + r")(?![\w])")
-    parsed, roster = [], []
-    for raw in steps:
+    assert len(steps) == len(spec["edges"]), f"{sid}: {len(steps)} steps in CAST.md, {len(spec['edges'])} edges in flows.py"
+    items = []
+    for i, raw in enumerate(steps):
         fail = raw.startswith("**") and raw.endswith("**")
         text = raw.strip("*")
-        found = []
-        for m in pat.finditer(text):
-            if m.group(1) not in found:
-                found.append(m.group(1))
-        assert found, f"no cast name in step: {raw}"
-        pm = re.search(r",\s+(?:still\s+)?for\s+(" + "|".join(re.escape(n) for n in names) + r")\b", text)
-        principal = pm.group(1) if pm else ""
-        for n in found:
-            if n not in roster:
-                roster.append(n)
-        marked = pat.sub(lambda m: f'<span class="who">{esc(m.group(1))}</span>', esc(text))
-        parsed.append(dict(actor=found[0], principal=principal, mentions=found[1:], fail=fail, html=marked))
-    chips = "".join(
-        f'<li class="chip{" bad" if n in bad else ""}" data-name="{esc(n)}"><i class="ph ph-{icon(n)}" aria-hidden="true"></i><span>{esc(n)}</span></li>'
-        for n in roster
-    )
-    items = []
-    for i, p in enumerate(parsed):
-        a = p["actor"]
-        attrs = (
-            f'data-actor="{esc(a)}" data-kind="{esc(cast[a])}" data-icon="{icon(a)}" '
-            f'data-principal="{esc(p["principal"])}" data-mentions="{esc("|".join(p["mentions"]))}"'
-            + (' data-fail="1"' if p["fail"] else "") + (' data-bad="1"' if a in bad else "")
-        )
-        flag = '<p class="flag"><i class="ph ph-warning" aria-hidden="true"></i> This is the step that goes wrong</p>' if p["fail"] else ""
+        m = pat.search(text)
+        assert m, f"no cast name in step: {raw}"
+        assert m.group(1) == spec["edges"][i][0], f"{sid} step {i + 1}: CAST.md actor {m.group(1)}, flows.py edge from {spec['edges'][i][0]}"
+        marked = pat.sub(lambda k: f'<span class="who{" bad" if k.group(1) in bad else ""}">{esc(k.group(1))}</span>', esc(text))
+        flag = '<p class="flag">This is the step that goes wrong.</p>' if fail else ""
         items.append(
-            f'<li class="step{" fail" if p["fail"] else ""}" {attrs}>'
-            f'<span class="step-n">{i + 1:02d}</span><div><p class="step-text">{p["html"]}</p>{flag}</div></li>'
+            f'<li class="step{" fail" if fail else ""}"{" data-fail" if fail else ""}>'
+            f'<span class="step-n">{i + 1}</span><div><p class="step-text">{marked}</p>{flag}</div></li>'
         )
     return (
-        f'<div class="scrolly" id="{sid}"><div class="stage" aria-hidden="true">'
-        f'<p class="stage-label">{esc(label)}</p><ul class="roster">{chips}</ul>'
-        f'<div class="now"><span class="now-glyph"><i class="ph"></i></span>'
-        f'<div><p class="now-name"></p><p class="now-kind"></p></div></div>'
-        f'<p class="stage-foot"><span class="count"></span><span class="alarm">'
-        f'<i class="ph ph-warning"></i> unreported change</span></p></div>'
+        f'<div class="scrolly" id="{sid}"><div class="stage">{diagram(spec, cast, stepped=True)}'
+        f'<p class="legend"><span class="k deleg">acting for someone</span><span class="k res">a resource</span>'
+        f'<span class="k person">a person</span>{"<span class=k-bad>a failure mode</span>" if sid == "failure" else ""}</p></div>'
         f'<ol class="steps">{"".join(items)}</ol></div>'
     )
 
@@ -139,16 +199,15 @@ def main():
     cast = {r["name"]: "person" for r in people}
     cast.update({r["name"]: r["kind"] for r in agents})
     cast.update({r["name"]: r["kind"] for r in fails})
-
     bad = {r["name"] for r in fails}
-    fail_intro = blocks(sec["Failure modes"])[0]
+
     areas = []
     for r in fails:
         if r["area"] not in areas:
             areas.append(r["area"])
     fail_html = "".join(
-        f'<div class="area"><h3 class="reveal">{esc(a)}</h3><ul class="grid">'
-        + "".join(card(r, i, "bad") for i, r in enumerate(x for x in fails if x["area"] == a))
+        f'<div class="area"><h3 class="area-h reveal">{esc(a)}</h3><ul class="index">'
+        + index([x for x in fails if x["area"] == a], "bad")
         + "</ul></div>"
         for a in areas
     )
@@ -158,7 +217,7 @@ def main():
         m = re.match(r"\*\*(.+?)\*\*\s*(.*)$", item)
         assert m, f"rule without a bold lead: {item}"
         rules.append(
-            f'<li class="rule reveal" style="--i:{i}"><span class="rule-n">{i + 1}</span>'
+            f'<li class="rule reveal"><span class="numeral" aria-hidden="true">{i + 1}</span>'
             f'<div><h3>{inline(m.group(1)).rstrip(".")}</h3><p>{inline(m.group(2))}</p></div></li>'
         )
 
@@ -171,20 +230,18 @@ def main():
         "COUNT_PEOPLE": str(len(people)),
         "COUNT_AGENTS": str(len(agents)),
         "COUNT_FAILS": str(len(fails)),
-        "WALL": "".join(
-            f'<span class="tile{" bad" if n in {r["name"] for r in fails} else ""}" style="--i:{i}" title="{esc(n)}">'
-            f'<i class="ph ph-{icon(n)}" aria-hidden="true"></i></span>'
-            for i, n in enumerate(cast)
-        ),
-        "PEOPLE": "".join(card(r, i) for i, r in enumerate(people)),
-        "AGENTS": "".join(card(r, i) for i, r in enumerate(agents)),
-        "FAIL_INTRO": inline(fail_intro),
+        "COVER": diagram(flows.HAPPY, cast),
+        "FLOWS": figures(flows.SMALL, cast),
+        "FAIL_FLOWS": figures(flows.FAILS, cast, "bad"),
+        "PEOPLE": index(people),
+        "AGENTS": index(agents),
+        "FAIL_INTRO": inline(blocks(sec["Failure modes"])[0]),
         "FAILS": fail_html,
         "RULES": "".join(rules),
         "SCENARIO_QUESTION": inline(paras[1]),
-        "SCENARIO_OK": scenario(olist(lists[0]), cast, "happy", "The happy path", bad),
+        "SCENARIO_OK": scenario(olist(lists[0]), cast, flows.HAPPY, "happy", bad),
         "SCENARIO_FAIL_LEAD": inline(paras[2]),
-        "SCENARIO_FAIL": scenario(olist(lists[1]), cast, "failure", "The failure", bad),
+        "SCENARIO_FAIL": scenario(olist(lists[1]), cast, flows.FAILURE, "failure", bad),
         "SCENARIO_CLOSE": inline(paras[3]),
     }
     page = (ROOT / "site" / "template.html").read_text()
