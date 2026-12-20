@@ -35,7 +35,7 @@ We use the term "agent" without requiring anything to be "agentic". An agent her
 
 ## Failure modes
 
-A failure-mode actor is flawed or deficient in some way. Many failure modes are not actual roles: they account for common, unintentional failures of well-intentioned actors. Others, like Mallory and Vlad, are adversaries by intent. A failure-mode name describes behavior a test provokes or a design must survive.
+A failure-mode actor is flawed or deficient in some way. Many failure modes are not actual roles: they account for common, unintentional failures of well-intentioned actors. Others, like Brain and Vlad, are adversaries by intent. A failure-mode name describes behavior a test provokes or a design must survive.
 
 | Name | Kind | Area | Failure | Reference |
 |---|---|---|---|---|
@@ -56,7 +56,7 @@ Failure modes are nearly infinite, so there is plenty of room for innovation her
 
 ## Rules
 
-1. **Alice, Bob and Carol are never malicious.** A scenario that needs a bad actor uses a name from the failure modes. This keeps a reader from wondering whether Bob is about to turn.
+1. **Alice, Bob and Carol are never malicious.** A scenario that needs a bad agent uses a name from the failure modes. This keeps a reader from wondering whether Bob is about to turn.
 2. **Identify delegate relations.** Write "Pinky, for Bob", so the delegation chain is visible. This holds if an agent's authority comes from its principal. An agent acting with its own credentials acts for itself.
 3. **Don't assume recognition.** Give the role in parentheses at a name's first mention: "Cerberus (verifier)". Keep one meaning per name between scenarios.
 
